@@ -6,7 +6,7 @@
 clear; clc; close all;
 
 %% ---------------- Parameters ----------------
-gens = 400;
+gens = 100;
 
 % Medea killing parameters (Fig 1A)
 t0 = 1.0;          % ++ offspring from M+ mothers die
@@ -22,13 +22,13 @@ VS_pp   = 1.0; VS_Het  = 1.0; VS_Homo = 1.0;
 %% ---------------- Initial Conditions ----------------
 % Male-only release of MM into wild population
 % r = released MM males / wild-type males
-r = 1/50;
+r = 1/1;
 
 SMM0 = r / (1 + r);
 Spp0 = 1 / (1 + r);
 
-GMM = 0;
-GMp = SMM0;     % MM males x ++ females → all M+
+GMM = SMM0;
+GMp = 0;     % MM males x ++ females → all M+
 Gpp = Spp0;
 
 %% ---------------- Storage ----------------
