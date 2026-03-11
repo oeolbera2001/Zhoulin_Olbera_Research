@@ -8,12 +8,25 @@ syms psi mu_f1 mu_f2 mu_f3 mu_m1 mu_m2 mu_m3 phi11 phi12 phi21 phi22 phi13 phi23
 %% Parameters
 %baseline_parameters;
 
-mu_e2 = mu_e1;
-mu_e3 = mu_e1;
+%mu_e2 = mu_e1;
+%mu_e3 = mu_e1;
 mu_f2 = mu_f1;
 mu_f3 = mu_f1;
 mu_m2 = mu_m1;
 mu_m3 = mu_m1;
+mu_0 = 0;
+mu_1 = 1;
+
+%% Assumptions on phi's
+%assume vf, vm are equal
+
+vf = 0.8;
+
+phi12 = phi11*vf;
+phi22 = phi11*vf^2;
+phi21 = phi12;
+
+
 
 %% Smaller equations solved 
 
@@ -23,6 +36,7 @@ F3 = (psi*E3)/(2*mu_f3);
 M1 = (psi*E1)/(2*mu_m1);
 M2 = (psi*E2)/(2*mu_m2);
 M3 = (psi*E3)/(2*mu_m3);
+
 
 %% Ei set up 
 
