@@ -37,6 +37,21 @@ phi32 = phi23;
 
 phi33 = phi11*vf^2;
 
+%OR 
+
+%phi12 = phi11*vf; 
+%phi21 = phi12; 
+
+%phi22 = phi11*vf;
+
+%phi13 = phi11*vf^2;
+%phi31 = phi13;
+
+%phi23 = phi13;
+%phi32 = phi13;
+
+%phi33 = phi11*vf^2;
+
 
 %% Smaller equations solved 
 
