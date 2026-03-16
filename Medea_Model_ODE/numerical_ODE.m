@@ -3,13 +3,12 @@ clear;clc
 syms E1 E2 E3 F1 F2 F3 M1 M2 M3 NM NE 
 
 % Parameters
-syms psi mu_f1 mu_f2 mu_f3 mu_m1 mu_m2 mu_m3 phi11 phi12 phi21 phi22 phi13 phi23 phi32 phi33 phi31 mu_0 mu_1 mu_e1 mu_e2 mu_e3 K
+syms psi mu_f1 mu_f2 mu_f3 mu_m1 mu_m2 mu_m3 phi11 phi12 phi21 phi22 phi13 phi23 phi32 phi33 phi31 mu_0 mu_1 mu_e1 mu_e2 mu_e3 K vf
 
-%% Parameters
-%baseline_parameters;
+%% Assumptions
 
-%mu_e2 = mu_e1;
-%mu_e3 = mu_e1;
+mu_e2 = mu_e1;
+mu_e3 = mu_e1;
 mu_f2 = mu_f1;
 mu_f3 = mu_f1;
 mu_m2 = mu_m1;
@@ -17,12 +16,8 @@ mu_m3 = mu_m1;
 mu_0 = 0;
 mu_1 = 1;
 
-%% Assumptions on phi's
-% assume vf, vm are equal
-% phi11 is the baseline fitness
-
-phi11 = 1;
-vf = 0.8;
+%phi11 = 1;
+%vf = 0.8;
 
 phi12 = phi11*vf; 
 phi21 = phi12; 
@@ -55,58 +50,110 @@ NM = M1 + M2 + M3;
 NE = E1 + E2 + E3; 
 tempE = 1 - NE/K;
 
-E1t = (F1*M1/NM*phi11 + (1/2)*F1*M2/NM*phi12 + (1/2)*F2*M1/NM*phi21*mu_0 + 1/4*F2*M2/NM*phi22*mu_0)*tempE - psi*E1 - mu_e1*E1;
+E1t = (F1*M1/NM*phi11 + (0.5)*F1*M2/NM*phi12 + (0.5)*F2*M1/NM*phi21*mu_0 + 0.25*F2*M2/NM*phi22*mu_0)*tempE - psi*E1 - mu_e1*E1;
 
-E2t = (1/2*F1*M2/NM*phi12 + F1*M3/NM*phi13 + 1/2*F2*M1/NM*phi21 + 1/2*F2*M2/NM*phi22...
-     + 1/2*F2*M3/NM*phi23+ F3*M1/NM*phi31*mu_1 + 1/2*F3*M2/NM*phi32*mu_1) * tempE - psi*E2 - mu_e2*E2;
+E2t = (0.5*F1*M2/NM*phi12 + F1*M3/NM*phi13 + 0.5*F2*M1/NM*phi21 + 0.5*F2*M2/NM*phi22...
+     + 0.5*F2*M3/NM*phi23+ F3*M1/NM*phi31*mu_1 + 0.5*F3*M2/NM*phi32*mu_1) * tempE - psi*E2 - mu_e2*E2;
 
-E3t = (1/4*F2*M2/NM*phi22 + 1/2*F2*M3/NM*phi23 + 1/2*F3*M2/NM*phi32 + F3*M3/NM*phi33)*tempE - psi*E3 - mu_e3*E3; 
+E3t = (0.25*F2*M2/NM*phi22 + 0.5*F2*M3/NM*phi23 + 0.5*F3*M2/NM*phi32 + F3*M3/NM*phi33)*tempE - psi*E3 - mu_e3*E3; 
 
-%F1t = 1/2*psi*E1 - mu_f1*F1;
-%F2t = 1/2*psi*E2 - mu_f2*F2;
-%F3t = 1/2*psi*E3 - mu_f3*F3;
 
-%M1t = 1/2*psi*E1 - mu_m1*M1;
-%M2t = 1/2*psi*E2 - mu_m2*M2;
-%M3t = 1/2*psi*E3 - mu_m3*M3;
 
 %% Solve steady state for Ei 
 
 % Creates a struct storing steady states. 
-out = solve([E1t==0,E2t==0,E3t==0], [E1,E2,E3], ReturnConditions=true);
-
+out = solve([E1t==0,E2t==0,E3t==0], [E1,E2,E3]);
 
 %% Stability 
 
 %Set symbolic vector
-%X = [E1,E2,E3,F1,F2,F3,M1,M2,M3];
+X = [E1,E2,E3];
 
 % RHS equations matching X vector
-%F = [E1t,E2t,E3t,F1t,F2t,F3t,M1t,M2t,M3t];
+F = [E1t,E2t,E3t];
 
 %Calculate Jacobian 
 
-%J = jacobian(F,X);
-
-%% Looking at stability 
-
-% First call and set parameter values
-
-%K = P.K; psi = P.psi; mu_f1 = P.mu_f(1); mu_f2 = P.mu_f(2); mu_f3 = P.mu_f(3); mu_m1=P.mu_m(1); mu_m2=P.mu_m(2); mu_m3=P.mu_m(3);
-
-%phi11=P.phi(1,1); phi12=P.phi(1,2); phi21=P.phi(2,1); phi22=P.phi(2,2); phi13=P.phi(1,3); phi23=P.phi(2,3);
-
-%phi32=P.phi(3,2); phi33=P.phi(3,3); phi31=P.phi(3,1); mu_e1=P.mu_e(1); mu_e2=P.mu_e(2); mu_e3=P.mu_e(3);
+J = jacobian(F,X);
 
 
-%Xeq2 = [out.E1;out.E2;out.E3;F1_ss;F2_ss;F3_ss;M1_ss;M2_ss;M3_ss];
+%% First call and set parameter values
+baseline_parameters;
+param_syms = [psi, mu_f1, mu_f2, mu_f3, mu_m1, mu_m2, mu_m3, ...
+              mu_e1, mu_e2, mu_e3, mu_0, mu_1, phi11, K];
 
-%J_eq2 = simplify(subs(J,X,Xeq2'));
+param_vals = [P.psi, P.mu_f(1), P.mu_f(2), P.mu_f(3), P.mu_m(1), P.mu_m(2), P.mu_m(3), ...
+    P.mu_e(1), P.mu_e(2), P.mu_e(3), P.mu_0, P.mu_1, P.phi(1,1), P.K];
 
 
-%lambdas = eig(J_eq2);
+%% Plot of steady state's with vf vs. E2, 
+
+vf_vals = linspace(0,5,200);
+E1_ss = out.E1;
+E3_ss = out.E3;
+
+E1_num = subs(E1_ss, param_syms, param_vals);
+E3_num = subs(E3_ss, param_syms, param_vals);
+
+n = length(E1_num);
+
+figure
+hold on
+grid on 
+view(3)
+
+for i = 1:n
+
+    E1_plot = NaN(size(vf_vals));
+    E3_plot = NaN(size(vf_vals));
+
+    for k = 1:length(vf_vals)
+
+        try
+            E1_plot(k) = double(subs(E1_num(i), vf, vf_vals(k)));
+            E3_plot(k) = double(subs(E3_num(i), vf, vf_vals(k)));
+
+        catch
+
+            E1_plot(k) = NaN;
+            E3_plot(k) = NaN;
+
+        end
+
+    end
 
 
+    plot3(vf_vals, E1_plot, E3_plot)
+end
+
+xlabel('v_f')
+ylabel('E_1')
+zlabel('E_3')
+title('Bifurcation plot')
+
+
+%% Eigenvalues and stability
+
+Xeq = [out.E1;out.E2;out.E3];
+eig_val = sym(zeros(3,4));
+
+for i = 1:4
+
+    temp_Xeq = [Xeq(i), Xeq(i+4), Xeq(i+8)];
+    J_eq2 = simplify(subs(J,X,temp_Xeq));
+    eig_temp = eig(J_eq2);
+    eig_val(:,i) = eig_temp;
+
+end
+
+
+
+%% TODO 
+%for loop for different Vf values
+% for plot, vf is x-axis, y-axis is medea wild-type egg, z-axis is medea
+% homozygous.
+% Do not worry about stabilty just steady states
+%reach out to event organizers to cancel poster pres
 
 
 
