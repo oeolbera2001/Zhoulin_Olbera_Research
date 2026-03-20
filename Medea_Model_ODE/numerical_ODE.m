@@ -88,14 +88,61 @@ param_vals = [P.psi, P.mu_f(1), P.mu_f(2), P.mu_f(3), P.mu_m(1), P.mu_m(2), P.mu
 
 %% Plot of steady state's with vf vs. E2, 
 
-vf_vals = linspace(0,5,200);
-E1_ss = out.E1;
+vf_vals = linspace(0.01,1,100);
+E2_ss = out.E2;
 E3_ss = out.E3;
+
+E2_num = subs(E2_ss, param_syms, param_vals);
+E3_num = subs(E3_ss, param_syms, param_vals);
+
+n = length(E2_num);
+
+figure
+hold on
+grid on 
+view(3)
+
+for i = 1:n
+
+    E2_plot = NaN(size(vf_vals));
+    E3_plot = NaN(size(vf_vals));
+
+    for k = 1:length(vf_vals)
+
+        try
+
+            E2_plot(k) = double(subs(E2_num(i), vf, vf_vals(k)));
+            E3_plot(k) = double(subs(E3_num(i), vf, vf_vals(k)));
+
+        catch
+
+            E2_plot(k) = NaN;
+            E3_plot(k) = NaN;
+
+        end
+
+    end
+
+
+    plot3(vf_vals, E2_plot, E3_plot)
+end
+
+axis([0 1 0 66 0 66])
+xlabel('v_f')
+ylabel('E_2')
+zlabel('E_3')
+title('Bifurcation plot')
+
+
+%% vf vs E_1 vs E_3
+
+vf_vals = linspace(0,1,200);
+E1_ss = out.E1;
 
 E1_num = subs(E1_ss, param_syms, param_vals);
 E3_num = subs(E3_ss, param_syms, param_vals);
 
-n = length(E1_num);
+n = length(E2_num);
 
 figure
 hold on
@@ -108,29 +155,23 @@ for i = 1:n
     E3_plot = NaN(size(vf_vals));
 
     for k = 1:length(vf_vals)
-
         try
             E1_plot(k) = double(subs(E1_num(i), vf, vf_vals(k)));
             E3_plot(k) = double(subs(E3_num(i), vf, vf_vals(k)));
-
         catch
-
             E1_plot(k) = NaN;
             E3_plot(k) = NaN;
-
         end
-
     end
-
 
     plot3(vf_vals, E1_plot, E3_plot)
 end
 
+axis([0 1 0 66 0 66])
 xlabel('v_f')
 ylabel('E_1')
 zlabel('E_3')
 title('Bifurcation plot')
-
 
 %% Eigenvalues and stability
 
