@@ -9,13 +9,13 @@ baseline_parameters;
 %% initial conditions
 E1 = 0;
 E2 = 0;
-E3 = P.K * (1 - (P.mu_f(3) * (P.psi + P.mu_e(3))/((1/2) * P.ve(3)*P.phi(3)*P.psi))) *0.1;
+E3 = P.K * (1 - (P.mu_f(3) * (P.psi + P.mu_e(3))/((1/2) * P.ve(3)*P.phi(3)*P.psi))) *0.9;
 F1 = 0;
 F2 = 0;
-F3 = 0.5*P.psi/P.mu_f(3)*E3*0.1;
+F3 = 0.5*P.psi/P.mu_f(3)*E3*0.9;
 M1 = 0;
 M2 = 0;
-M3 = 0.5*P.psi/P.mu_m(3)*E3*0.1;
+M3 = 0.5*P.psi/P.mu_m(3)*E3*0.9;
 
 X0 = [F1, F2, F3, M1, M2, M3, E1, E2, E3]; %inital conditions 
 tfinal = 1000;
@@ -57,7 +57,6 @@ xlabel('t')
 ylabel('frequency')
 legend('E3', 'F3', 'M3');
 hold off;
-
 
 
 
