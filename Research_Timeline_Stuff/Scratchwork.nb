@@ -1,0 +1,150 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[      5078,        140]
+NotebookOptionsPosition[      4699,        125]
+NotebookOutlinePosition[      5120,        142]
+CellTagsIndexPosition[      5077,        139]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"\[Mu]m1", ">", 
+   FractionBox[
+    RowBox[{"\[Mu]f1", " ", "\[Mu]m0", " ", "\[CurlyPhi]01", " ", 
+     RowBox[{"(", 
+      RowBox[{"\[Mu]e0", "+", "\[Psi]"}], ")"}]}], 
+    RowBox[{
+     RowBox[{"2", " ", "\[Mu]e1", " ", "\[Mu]f1", " ", "\[CurlyPhi]00"}], "-", 
+     RowBox[{"\[Mu]e0", " ", "\[Mu]f0", " ", "\[CurlyPhi]10"}], "+", 
+     RowBox[{"2", " ", "\[Mu]f1", " ", "\[CurlyPhi]00", " ", "\[Psi]"}], "-", 
+     
+     RowBox[{"\[Mu]f0", " ", "\[CurlyPhi]10", " ", "\[Psi]"}]}]]}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"\[Mu]m1", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"2", " ", "\[Mu]e1", " ", "\[Mu]f1", " ", "\[CurlyPhi]00"}], "-", 
+      RowBox[{"\[Mu]e0", " ", "\[Mu]f0", " ", "\[CurlyPhi]10"}], "+", 
+      RowBox[{"2", " ", "\[Mu]f1", " ", "\[CurlyPhi]00", " ", "\[Psi]"}], "-", 
+      RowBox[{"\[Mu]f0", " ", "\[CurlyPhi]10", " ", "\[Psi]"}]}], ")"}]}], ">", 
+   RowBox[{"\[Mu]f1", " ", "\[Mu]m0", " ", "\[CurlyPhi]01", " ", 
+    RowBox[{"(", 
+     RowBox[{"\[Mu]e0", "+", "\[Psi]"}], ")"}]}]}], "\[IndentingNewLine]", 
+  "\[IndentingNewLine]", "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{
+    "2", " ", "\[Mu]m1", " ", "\[Mu]e1", " ", "\[Mu]f1", " ", 
+     "\[CurlyPhi]00"}], "-", 
+    RowBox[{"\[Mu]m1", " ", "\[Mu]e0", " ", "\[Mu]f0", " ", "\[CurlyPhi]10"}],
+     "+", 
+    RowBox[{
+    "2", " ", "\[Mu]m1", " ", "\[Mu]f1", " ", "\[CurlyPhi]00", " ", 
+     "\[Psi]"}], "-", 
+    RowBox[{
+    "\[Mu]m1", " ", "\[Mu]f0", " ", "\[CurlyPhi]10", " ", "\[Psi]"}]}], ">", 
+   RowBox[{"\[Mu]f1", " ", "\[Mu]m0", " ", "\[CurlyPhi]01", " ", 
+    RowBox[{"(", 
+     RowBox[{"\[Mu]e0", "+", "\[Psi]"}], ")"}]}]}], "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{
+    "2", " ", "\[Mu]m1", " ", "\[Mu]e1", " ", "\[Mu]f1", " ", 
+     "\[CurlyPhi]00"}], "+", 
+    RowBox[{
+    "2", " ", "\[Mu]m1", " ", "\[Mu]f1", " ", "\[CurlyPhi]00", " ", 
+     "\[Psi]"}]}], ">", 
+   RowBox[{
+    RowBox[{"\[Mu]f1", " ", "\[Mu]m0", " ", "\[CurlyPhi]01", " ", 
+     RowBox[{"(", 
+      RowBox[{"\[Mu]e0", "+", "\[Psi]"}], ")"}]}], "+", 
+    RowBox[{"\[Mu]m1", " ", "\[Mu]f0", " ", "\[CurlyPhi]10", 
+     RowBox[{"(", 
+      RowBox[{"\[Mu]e0", "+", "\[Psi]"}], ")"}]}]}]}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"1", ">", " ", 
+   FractionBox[
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"\[Mu]e0", "+", "\[Psi]"}], ")"}], 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"\[Mu]f1", " ", "\[Mu]m0", " ", "\[CurlyPhi]01"}], "+", 
+       RowBox[{"\[Mu]m1", " ", "\[Mu]f0", " ", "\[CurlyPhi]10"}]}], ")"}]}], 
+    RowBox[{"2", "\[Mu]m1", " ", "\[CurlyPhi]00", " ", "\[Mu]f1", 
+     RowBox[{"(", " ", 
+      RowBox[{"\[Mu]e1", "+", "\[Psi]"}], ")"}]}]]}], "\[IndentingNewLine]", 
+  "\[IndentingNewLine]", "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   FractionBox["1", 
+    RowBox[{"\[Mu]m1", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"2", " ", "\[Mu]e1", " ", "\[Mu]f1", " ", "\[CurlyPhi]00"}], "-", 
+       RowBox[{"\[Mu]e0", " ", "\[Mu]f0", " ", "\[CurlyPhi]10"}], "+", 
+       RowBox[{"2", " ", "\[Mu]f1", " ", "\[CurlyPhi]00", " ", "\[Psi]"}], "-", 
+       RowBox[{"\[Mu]f0", " ", "\[CurlyPhi]10", " ", "\[Psi]"}]}], ")"}]}]], "<", 
+   FractionBox["1", 
+    RowBox[{"\[Mu]f1", " ", "\[Mu]m0", " ", "\[CurlyPhi]01", " ", 
+     RowBox[{"(", 
+      RowBox[{"\[Mu]e0", "+", "\[Psi]"}], ")"}]}]]}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ FractionBox[
+  RowBox[{
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{"\[Mu]f1", " ", "\[Mu]m0", " ", "\[CurlyPhi]01"}], "+", 
+     RowBox[{"\[Mu]f0", " ", "\[Mu]m1", " ", "\[CurlyPhi]10"}]}], ")"}], " ", 
+   
+   RowBox[{"(", 
+    RowBox[{"\[Mu]e0", "+", "\[Psi]"}], ")"}]}], 
+  RowBox[{"2", " ", "\[Mu]f1", " ", "\[Mu]m1", " ", "\[CurlyPhi]00", " ", 
+   RowBox[{"(", 
+    RowBox[{"\[Mu]e1", "+", "\[Psi]"}], ")"}]}]]}], "Input",
+ CellChangeTimes->{{3.984223936446422*^9, 
+  3.984224286514182*^9}},ExpressionUUID->"c47ecce2-0b76-4413-9c71-\
+51c8bb6beb7c"]
+},
+WindowSize->{1280, 715},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+Magnification:>1.5 Inherited,
+FrontEndVersion->"14.3 for Mac OS X ARM (64-bit) (July 8, 2025)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"560037d5-5ac3-4c4d-a467-25e31131bc39"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[554, 20, 4141, 103, 649, "Input",ExpressionUUID->"c47ecce2-0b76-4413-9c71-51c8bb6beb7c"]
+}
+]
+*)
+
+(* End of internal cache information *)
+
