@@ -9,7 +9,6 @@ baseline_parameters;
 %% initial conditions
 %E1 = P.K * (1 - (P.mu_f(1) * (P.psi + P.mu_e(1))/((1/2) * P.ve(1)*P.phi(1)*P.psi)));
 E1 = P.K*(-2*P.mu_e(1)*P.mu_f(1) + (-2*P.mu_f(1) + P.phi(1,1))*P.psi)/ (P.phi(1,1)*P.psi);
-%E1=0;
 E2 = 0;
 E3 = 0;
 F1 = 0.5*P.psi/P.mu_f(1)*E1;
@@ -40,12 +39,12 @@ E1 = X(:,7);
 figure_setups; 
 hold on
 % Plot E1, F1, M1 with different colors
-plot(t, E1, 'g-', 'LineWidth', 2, 'DisplayName', 'E1'); % Black for E3
-plot(t, F1, 'b-', 'LineWidth', 2, 'DisplayName', 'F1'); % Blue for F3
-plot(t, M1, 'r-', 'LineWidth', 2, 'DisplayName', 'M1'); % Red for M3
+plot(t, E1, 'g-', 'LineWidth', 2, 'DisplayName', 'E1'); % Black for E1
+plot(t, F1, 'b-', 'LineWidth', 2, 'DisplayName', 'F1'); % Blue for F1
+plot(t, M1, 'r-', 'LineWidth', 2, 'DisplayName', 'M1'); % Red for M1
 
 % Steady-state values
-E1_ss = P.K * (1 - (P.mu_f(1) * (P.psi + P.mu_e(1))/((1/2) * P.ve(1) * P.phi(1) * P.psi))); 
+E1_ss = P.K*(-2*P.mu_e(1)*P.mu_f(1) + (-2*P.mu_f(1) + P.phi(1,1))*P.psi)/ (P.phi(1,1)*P.psi); 
 F1_ss = 0.5 * P.psi / P.mu_f(1) * E1_ss;
 M1_ss = 0.5 * P.psi / P.mu_m(1) * E1_ss;
 
