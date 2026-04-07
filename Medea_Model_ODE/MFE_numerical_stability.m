@@ -7,14 +7,15 @@ global P
 baseline_parameters;
 
 %% initial conditions
-%E1 = P.K * (1 - (P.mu_f(3) * (P.psi + P.mu_e(1))/((1/2) * P.ve(1)*P.phi(1)*P.psi)))*0.8;
-E1 = (P.K*(-2*P.mu_e(1)*P.mu_f(1) + (-2*P.mu_f(1) + P.phi(1,1)*P.psi))/ (P.phi(1,1)*P.psi));
+%E1 = P.K * (1 - (P.mu_f(1) * (P.psi + P.mu_e(1))/((1/2) * P.ve(1)*P.phi(1)*P.psi)));
+E1 = P.K*(-2*P.mu_e(1)*P.mu_f(1) + (-2*P.mu_f(1) + P.phi(1,1))*P.psi)/ (P.phi(1,1)*P.psi);
+%E1=0;
 E2 = 0;
 E3 = 0;
-F1 = 0.5*P.psi/P.mu_f(3)*E1*0.8;
+F1 = 0.5*P.psi/P.mu_f(1)*E1;
 F2 = 0;
 F3 = 0;
-M1 = 0.5*P.psi/P.mu_m(3)*E1*0.8;
+M1 = 0.5*P.psi/P.mu_m(1)*E1;
 M2 = 0;
 M3 = 0;
 
@@ -39,9 +40,9 @@ E1 = X(:,7);
 figure_setups; 
 hold on
 % Plot E1, F1, M1 with different colors
-plot(t, E1, 'g-', 'LineWidth', 2, 'DisplayName', 'E3'); % Black for E3
-plot(t, F1, 'b-', 'LineWidth', 2, 'DisplayName', 'F3'); % Blue for F3
-plot(t, M1, 'r-', 'LineWidth', 2, 'DisplayName', 'M3'); % Red for M3
+plot(t, E1, 'g-', 'LineWidth', 2, 'DisplayName', 'E1'); % Black for E3
+plot(t, F1, 'b-', 'LineWidth', 2, 'DisplayName', 'F1'); % Blue for F3
+plot(t, M1, 'r-', 'LineWidth', 2, 'DisplayName', 'M1'); % Red for M3
 
 % Steady-state values
 E1_ss = P.K * (1 - (P.mu_f(1) * (P.psi + P.mu_e(1))/((1/2) * P.ve(1) * P.phi(1) * P.psi))); 
@@ -61,4 +62,3 @@ hold off;
 
 
 %% Checking stability via jacobian: 
-
