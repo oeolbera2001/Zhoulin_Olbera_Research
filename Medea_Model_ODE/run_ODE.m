@@ -9,13 +9,13 @@ baseline_parameters;
 %% initial conditions
 E1 = 0;
 E2 = 0;
-E3 = P.K * (1 - (P.mu_f(3) * (P.psi + P.mu_e(3))/((1/2) * P.ve(3)*P.phi(3)*P.psi))) *0.9;
+E3 = P.K * (-2*P.mu_e(3)*P.mu_f(3) + (-2*P.mu_f(3)+P.phi(3,3))*P.psi)/(P.phi(3,3)*P.psi);
 F1 = 0;
 F2 = 0;
-F3 = 0.5*P.psi/P.mu_f(3)*E3*0.9;
+F3 = 0.5*P.psi/P.mu_f(3)*E3;
 M1 = 0;
 M2 = 0;
-M3 = 0.5*P.psi/P.mu_m(3)*E3*0.9;
+M3 = 0.5*P.psi/P.mu_m(3)*E3;
 
 X0 = [F1, F2, F3, M1, M2, M3, E1, E2, E3]; %inital conditions 
 tfinal = 1000;
@@ -30,7 +30,7 @@ M3 = X(:,6);
 E3 = X(:,9);
 
 %% calcualte G33
-G33 = (1/2) * P.ve(3) * (P.phi(3)/P.mu_f(3))* (P.psi / (P.psi + P.mu_e(3)))
+%G33 = (1/2) * P.ve(3) * (P.phi(3)/P.mu_f(3))* (P.psi / (P.psi + P.mu_e(3)))
 
 
 
@@ -43,7 +43,7 @@ plot(t, F3, 'b-', 'LineWidth', 2, 'DisplayName', 'F3'); % Blue for F3
 plot(t, M3, 'r-', 'LineWidth', 2, 'DisplayName', 'M3'); % Red for M3
 
 % Steady-state values
-E3_ss = P.K * (1 - (P.mu_f(3) * (P.psi + P.mu_e(3))/((1/2) * P.ve(3) * P.phi(3) * P.psi))); 
+E3_ss = P.K * (-2*P.mu_e(3)*P.mu_f(3) + (-2*P.mu_f(3)+P.phi(3,3))*P.psi)/(P.phi(3,3)*P.psi); 
 F3_ss = 0.5 * P.psi / P.mu_f(3) * E3_ss;
 M3_ss = 0.5 * P.psi / P.mu_m(3) * E3_ss;
 
