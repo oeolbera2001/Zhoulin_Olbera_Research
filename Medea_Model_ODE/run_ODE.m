@@ -9,7 +9,7 @@ baseline_parameters;
 %% initial conditions
 E1 = 0;
 E2 = 0;
-E3 = P.K * (-2*P.mu_e(3)*P.mu_f(3) + (-2*P.mu_f(3)+P.phi(3,3))*P.psi)/(P.phi(3,3)*P.psi);
+E3 = P.K * (-2*P.mu_e(3)*P.mu_f(3) + (-2*P.mu_f(3)+P.phi(3,3))*P.psi)/(P.phi(3,3)*P.psi)*0.9;
 F1 = 0;
 F2 = 0;
 F3 = 0.5*P.psi/P.mu_f(3)*E3;
