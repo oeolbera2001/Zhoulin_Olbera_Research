@@ -9,7 +9,7 @@ baseline_parameters;
 %% initial conditions
 E1 = 0;
 E2 = 0;
-E3 = P.K * (-2*P.mu_e(3)*P.mu_f(3) + (-2*P.mu_f(3)+P.phi(3,3))*P.psi)/(P.phi(3,3)*P.psi)*0.9;
+E3 = P.K * (-2*P.mu_e(3)*P.mu_f(3) + (-2*P.mu_f(3)+P.phi(3,3))*P.psi)/(P.phi(3,3)*P.psi);
 F1 = 0;
 F2 = 0;
 F3 = 0.5*P.psi/P.mu_f(3)*E3;
@@ -18,7 +18,7 @@ M2 = 0;
 M3 = 0.5*P.psi/P.mu_m(3)*E3;
 
 X0 = [F1, F2, F3, M1, M2, M3, E1, E2, E3]; %inital conditions 
-tfinal = 1000;
+tfinal = 10000;
 tspan = linspace(0,tfinal,500); % output time points
 
 %% time integration
@@ -29,8 +29,23 @@ F3 = X(:,3);
 M3 = X(:,6);
 E3 = X(:,9);
 
-%% calcualte G33
-%G33 = (1/2) * P.ve(3) * (P.phi(3)/P.mu_f(3))* (P.psi / (P.psi + P.mu_e(3)))
+%% Conditions for stability MCE from analytical analysis
+
+% Conditions for A22 block 
+
+% Det B11 value had to be less than 1 for stability
+detB11 = (P.mu_f(3)*P.phi(2,3)*(P.mu_e(3) + P.psi))/(2*P.mu_f(2)*P.phi(3,3)*(P.mu_e(2) + P.psi))
+
+% has to be > 1 
+product_matrix = ((P.mu_f(3)*P.mu_m(2)*P.phi(2,3)+P.mu_1*P.mu_f(2)*P.mu_m(3)*P.phi(3,2))*(P.mu_e(3)+P.psi))/(2*P.phi(3,3)*P.mu_f(2)*P.mu_m(2)*(P.mu_e(2)+P.psi))
+
+
+% A22 matrix consitions
+
+% G33 > 0 for stability condition to be met
+G33 = (P.phi(3,3)*P.psi)/(2*P.mu_f(3)*(P.mu_e(3) + P.psi))
+
+
 
 
 

@@ -10,10 +10,10 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[       154,          7]
-NotebookDataLength[     10631,        278]
-NotebookOptionsPosition[      9345,        254]
-NotebookOutlinePosition[      9737,        270]
-CellTagsIndexPosition[      9694,        267]
+NotebookDataLength[     12482,        320]
+NotebookOptionsPosition[     11101,        295]
+NotebookOutlinePosition[     11493,        311]
+CellTagsIndexPosition[     11450,        308]
 WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
@@ -44,6 +44,22 @@ Cell[BoxData[
   3.984799100253406*^9}},ExpressionUUID->"3e6ab36a-ee40-4693-9d2e-\
 3125807d0e0c"],
 
+Cell[BoxData[
+ RowBox[{"traceA11", " ", "=", " ", 
+  RowBox[{
+   RowBox[{"-", "\[Mu]f0"}], "-", 
+   FractionBox[
+    RowBox[{"\[CurlyPhi]00", " ", "\[Psi]"}], 
+    RowBox[{"2", " ", "\[Mu]f0"}]], " ", 
+   RowBox[{"(*", 
+    RowBox[{
+    "This", " ", "meets", " ", "the", " ", "conditions", " ", "for", " ", 
+     "stability", " ", "regarding", " ", "the", " ", "trace", " ", "of", " ", 
+     "A11"}], "*)"}]}]}]], "Input",
+ CellChangeTimes->{{3.985277105472179*^9, 
+  3.985277132363701*^9}},ExpressionUUID->"1e4040e0-8da0-4465-b11e-\
+0330d09caadd"],
+
 Cell[BoxData[""], "Input",
  CellChangeTimes->{{3.9847992628035097`*^9, 3.9847992799816523`*^9}, {
    3.9847993459537153`*^9, 3.9847993552855873`*^9}, 
@@ -71,7 +87,14 @@ Cell[BoxData[
      RowBox[{"From", " ", "A22", " ", "block"}], ",", " ", 
      RowBox[{
      "want", " ", "this", " ", "to", " ", "be", " ", "less", " ", "than", " ",
-       "1"}]}], "*)"}], "\[IndentingNewLine]", 
+       "1"}]}], "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"TraceA22", "=", 
+    RowBox[{
+     RowBox[{"-", "\[Mu]e1"}], "-", "\[Mu]f1", "-", "\[Psi]"}]}], " ", 
+   RowBox[{"(*", 
+    RowBox[{
+    "This", " ", "satisifies", " ", "the", " ", "stability", " ", 
+     "conditions"}], "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
    RowBox[{"(*", 
     RowBox[{
     "For", " ", "the", " ", "metzler", " ", "product", " ", "condition", " ", 
@@ -115,17 +138,27 @@ Cell[BoxData[
      "MFE"}], "*)"}], "\[IndentingNewLine]", 
    RowBox[{"(*", 
     RowBox[{
-    "Matrix", " ", "A33", " ", "is", " ", "a", " ", "lower", " ", 
-     "triangular", " ", "matrix"}], "*)"}]}]}]], "Input",
+     RowBox[{
+     "Matrix", " ", "A33", " ", "is", " ", "a", " ", "lower", " ", 
+      "triangular", " ", "matrix", " ", "with", " ", "a", " ", "values", " ", 
+      "in", " ", "the", " ", "diagonal", " ", "being", " ", "negative"}], ",",
+      " ", 
+     RowBox[{
+     "therefore", " ", "it", " ", "meets", " ", "the", " ", "conditions", " ",
+       "for", " ", "stabilityp"}]}], "*)"}]}]}]], "Input",
  CellChangeTimes->{{3.984222531545569*^9, 3.9842225443456573`*^9}, {
-  3.9842226382953978`*^9, 3.984222646382815*^9}, {3.984223500296348*^9, 
-  3.98422356291005*^9}, {3.984223888618957*^9, 3.9842239006563807`*^9}, {
-  3.984224318614674*^9, 3.984224340700822*^9}, {3.984224731700111*^9, 
-  3.984224732383692*^9}, {3.984225162369989*^9, 3.984225212484173*^9}, {
-  3.984225290860416*^9, 3.984225296149179*^9}, {3.984799199931986*^9, 
-  3.984799202785136*^9}, {3.9847993090504093`*^9, 3.984799339852448*^9}, {
-  3.984799981841688*^9, 3.984800058786417*^9}, {3.984800137646104*^9, 
-  3.9848001416987057`*^9}},ExpressionUUID->"1387b239-b863-486a-8563-\
+   3.9842226382953978`*^9, 3.984222646382815*^9}, {3.984223500296348*^9, 
+   3.98422356291005*^9}, {3.984223888618957*^9, 3.9842239006563807`*^9}, {
+   3.984224318614674*^9, 3.984224340700822*^9}, {3.984224731700111*^9, 
+   3.984224732383692*^9}, {3.984225162369989*^9, 3.984225212484173*^9}, {
+   3.984225290860416*^9, 3.984225296149179*^9}, {3.984799199931986*^9, 
+   3.984799202785136*^9}, {3.9847993090504093`*^9, 3.984799339852448*^9}, {
+   3.984799981841688*^9, 3.984800058786417*^9}, {3.984800137646104*^9, 
+   3.9848001416987057`*^9}, {3.985275916124916*^9, 3.985275941974291*^9}, {
+   3.9852776515459747`*^9, 3.985277695701447*^9}, {3.985278069635912*^9, 
+   3.985278073559864*^9}, {3.985278554571306*^9, 3.985278555313035*^9}, {
+   3.985278831679365*^9, 3.985278853687286*^9}, 
+   3.985283759597278*^9},ExpressionUUID->"1387b239-b863-486a-8563-\
 47f7af058ee6"],
 
 Cell[BoxData[
@@ -169,14 +202,20 @@ Cell[BoxData[
    RowBox[{"For", " ", "A22", " ", "block", " ", "in", " ", "MCE"}], "*)"}], 
   "\[IndentingNewLine]", 
   RowBox[{
-   RowBox[{
-    FractionBox[
-     RowBox[{"\[Mu]f2", " ", "\[CurlyPhi]12", " ", 
-      RowBox[{"(", 
-       RowBox[{"\[Mu]e2", "+", "\[Psi]"}], ")"}]}], 
-     RowBox[{"2", " ", "\[Mu]f1", " ", "\[CurlyPhi]22", " ", 
-      RowBox[{"(", 
-       RowBox[{"\[Mu]e1", "+", "\[Psi]"}], ")"}]}]], "<", "1"}], "\[IndentingNewLine]", 
+   RowBox[{"detB11", " ", "=", " ", 
+    RowBox[{
+     FractionBox[
+      RowBox[{"\[Mu]f2", " ", "\[CurlyPhi]12", " ", 
+       RowBox[{"(", 
+        RowBox[{"\[Mu]e2", "+", "\[Psi]"}], ")"}]}], 
+      RowBox[{"2", " ", "\[Mu]f1", " ", "\[CurlyPhi]22", " ", 
+       RowBox[{"(", 
+        RowBox[{"\[Mu]e1", "+", "\[Psi]"}], ")"}]}]], "<", "1"}]}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"traceB11", " ", "=", 
+    RowBox[{
+     RowBox[{"-", "\[Mu]e1"}], "-", "\[Mu]f1", "-", "\[Psi]"}]}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
    RowBox[{
     FractionBox[
      RowBox[{
@@ -190,12 +229,14 @@ Cell[BoxData[
        RowBox[{"\[Mu]e2", "+", "\[Psi]"}], ")"}]}], 
      RowBox[{"2", " ", "\[CurlyPhi]22", " ", "\[Mu]f1", " ", "\[Mu]m1", " ", 
       RowBox[{"(", 
-       RowBox[{"\[Mu]e1", "+", "\[Psi]"}], ")"}]}]], "<", "1"}], 
+       RowBox[{"\[Mu]e1", "+", "\[Psi]"}], ")"}]}]], ">", "1"}], 
    "\[IndentingNewLine]"}]}]], "Input",
  CellFrame->{{0, 0}, {0, 2}},
  CellFrameColor->GrayLevel[0.75],
  CellChangeTimes->{{3.98422450591028*^9, 3.984224579890132*^9}, 
-   3.984801005235119*^9},ExpressionUUID->"5db1c4eb-efef-4d88-a1f1-\
+   3.984801005235119*^9, {3.98528703034654*^9, 3.985287067642406*^9}, {
+   3.985287396923078*^9, 
+   3.985287397433276*^9}},ExpressionUUID->"5db1c4eb-efef-4d88-a1f1-\
 83f9118511f3"],
 
 Cell[BoxData[""], "Input",
@@ -270,16 +311,17 @@ CellTagsIndex->{}
 (*NotebookFileOutline
 Notebook[{
 Cell[554, 20, 919, 24, 90, "Input",ExpressionUUID->"3e6ab36a-ee40-4693-9d2e-3125807d0e0c"],
-Cell[1476, 46, 233, 4, 29, "Input",ExpressionUUID->"66eb7d8f-15e8-4012-823e-58488360342f"],
-Cell[1712, 52, 3320, 76, 255, "Input",ExpressionUUID->"1387b239-b863-486a-8563-47f7af058ee6"],
-Cell[5035, 130, 274, 7, 39, "Input",ExpressionUUID->"fdc5d079-f2f3-41eb-be3f-0d2ac033fc63"],
-Cell[5312, 139, 436, 11, 29, "Input",ExpressionUUID->"63011504-f135-456a-a5c3-89fecf40d108"],
-Cell[5751, 152, 407, 11, 45, "Input",ExpressionUUID->"69119c71-a6d1-4901-b4b0-2e08451e7277"],
-Cell[6161, 165, 1235, 33, 142, "Input",ExpressionUUID->"5db1c4eb-efef-4d88-a1f1-83f9118511f3"],
-Cell[7399, 200, 240, 5, 39, "Input",ExpressionUUID->"3c340f30-6f70-43dd-8aeb-e56dbb768821"],
-Cell[7642, 207, 871, 21, 121, "Input",ExpressionUUID->"55dfbdf4-4733-469b-98a8-e5c9645f382d"],
-Cell[8516, 230, 224, 5, 29, "Input",ExpressionUUID->"030aac39-207c-4ab9-a8e3-9642e30dfa62"],
-Cell[8743, 237, 598, 15, 46, "Input",ExpressionUUID->"ddcb5365-44ed-4c44-bd50-dffecd54b103"]
+Cell[1476, 46, 548, 14, 44, "Input",ExpressionUUID->"1e4040e0-8da0-4465-b11e-0330d09caadd"],
+Cell[2027, 62, 233, 4, 29, "Input",ExpressionUUID->"66eb7d8f-15e8-4012-823e-58488360342f"],
+Cell[2263, 68, 4188, 93, 337, "Input",ExpressionUUID->"1387b239-b863-486a-8563-47f7af058ee6"],
+Cell[6454, 163, 274, 7, 39, "Input",ExpressionUUID->"fdc5d079-f2f3-41eb-be3f-0d2ac033fc63"],
+Cell[6731, 172, 436, 11, 29, "Input",ExpressionUUID->"63011504-f135-456a-a5c3-89fecf40d108"],
+Cell[7170, 185, 407, 11, 45, "Input",ExpressionUUID->"69119c71-a6d1-4901-b4b0-2e08451e7277"],
+Cell[7580, 198, 1572, 41, 204, "Input",ExpressionUUID->"5db1c4eb-efef-4d88-a1f1-83f9118511f3"],
+Cell[9155, 241, 240, 5, 39, "Input",ExpressionUUID->"3c340f30-6f70-43dd-8aeb-e56dbb768821"],
+Cell[9398, 248, 871, 21, 121, "Input",ExpressionUUID->"55dfbdf4-4733-469b-98a8-e5c9645f382d"],
+Cell[10272, 271, 224, 5, 29, "Input",ExpressionUUID->"030aac39-207c-4ab9-a8e3-9642e30dfa62"],
+Cell[10499, 278, 598, 15, 46, "Input",ExpressionUUID->"ddcb5365-44ed-4c44-bd50-dffecd54b103"]
 }
 ]
 *)
