@@ -64,7 +64,7 @@ E3t = (0.25*F2*M2/NM*phi22 + 0.5*F2*M3/NM*phi23 + 0.5*F3*M2/NM*phi32 + F3*M3/NM*
 % Creates a struct storing steady states. 
 out = solve([E1t==0,E2t==0,E3t==0], [E1,E2,E3]);
 
-%% Stability 
+%% Jacobian Calculation
 
 %Set symbolic vector
 X = [E1,E2,E3];
@@ -148,6 +148,7 @@ for i = 1:n
     E2_stable = E2_plot(i,:);
     E3_stable = E3_plot(i,:);
     vf_stable = vf_vals;
+    
 
     E2_stable(stab23(i,:) ~= 1) = NaN;
     E3_stable(stab23(i,:) ~= 1) = NaN;
@@ -175,6 +176,7 @@ ylabel('E_2')
 zlabel('E_3')
 title('Bifurcation Plot')
 legend('Stable','Unstable')
+
 
 
 %% vf vs E_1 vs E_3
