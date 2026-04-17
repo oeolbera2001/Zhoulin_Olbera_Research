@@ -6,14 +6,27 @@ global P
 %P.phi0 = 1.2; %G33 about 1 
 %P.vf = [0.8, 0.9, 0.64]; %G33 about 1 
 
-P.phi0 = 1.5; %G33 about 2
-P.vf = [0.8, 0.9, 0.7]; %G33 about 2 
-P.vm = P.vf;
-P.ve = P.vf;
+%P.phi0 = 1.5; %G33 about 2
+%P.vf = [0.8, 0.9, 0.7]; %G33 about 2 
+%P.vm = P.vf;
+%P.ve = P.vf;
+
+%for i = 1:3
+%    for j = 1:3
+%        P.phi(i,j) = P.phi0*P.vf(i)*P.vm(j);
+%    end
+%end
+
+P.phi11 = 1.5;
+vf = 0.8;
+
+P.vf = [1, vf, vf^2];
+P.vm = [1, vf, vf^2];
+P.ve = [1, vf, vf^2];
 
 for i = 1:3
     for j = 1:3
-        P.phi(i,j) = P.phi0*P.vf(i)*P.vm(j);
+        P.phi(i,j) = P.phi11 * P.vf(i) * P.vm(j);
     end
 end
 
@@ -47,7 +60,7 @@ disp(M3_ss)
 G33 = (1/2) * P.ve(3) * (P.phi(3)/P.mu_f(3))* (P.psi / (P.psi + P.mu_e(3)));
 
 
-%P.phi(1,1) = 0.5;
+%P.phi(1,1) = 0.5
 %P.mu_f(1) = 0.84
 
 %P.phi(3,3) = 0.5

@@ -8,7 +8,7 @@ baseline_parameters;
 
 %% initial conditions
 %E1 = P.K * (1 - (P.mu_f(1) * (P.psi + P.mu_e(1))/((1/2) * P.ve(1)*P.phi(1)*P.psi)));
-E1 = P.K*(-2*P.mu_e(1)*P.mu_f(1) + (-2*P.mu_f(1) + P.phi(1,1))*P.psi)/ (P.phi(1,1)*P.psi);
+E1 = P.K*(-2*P.mu_e(1)*P.mu_f(1) + (-2*P.mu_f(1) + 0.24)*P.psi)/ (0.24*P.psi);
 E2 = 0;
 E3 = 0;
 F1 = 0.5*P.psi/P.mu_f(1)*E1;
@@ -19,7 +19,7 @@ M2 = 0;
 M3 = 0;
 
 X0 = [F1, F2, F3, M1, M2, M3, E1, E2, E3]; %inital conditions 
-tfinal = 6000;
+tfinal = 10000;
 tspan = linspace(0,tfinal,500); % output time points
 
 %% time integration
@@ -35,16 +35,16 @@ E1 = X(:,7);
 % So far, everything matches, except for the value of R0 that I derived
 
 % From Block A11 in stability conditions
-G00 = (P.phi(1,1)*P.psi)/(2*P.mu_f(1)*(P.psi + P.mu_e(1))) % G00 > 1 for stability
+G00 = (0.24*P.psi)/(2*P.mu_f(1)*(P.psi + P.mu_e(1))) % G00 > 1 for stability
 
 
 % From block A22
 % R0 < 1 is the condition for stability
-R0 = ((P.mu_e(1) + P.psi) * (P.mu_f(2)*P.mu_m(1)*P.phi(1,2) + P.mu_f(1)*P.mu_m(2)*P.phi(2,1)))/(2*P.mu_m(2)*P.phi(1,1)*P.mu_f(2) * (P.mu_e(2) + P.psi))
-R0qu = P.phi(1,2)*P.mu_m(1)*(P.mu_e(1) + P.psi) / 2*P.phi(1,1)*P.mu_m(2)*(P.mu_e(2) + P.psi)
+R0 = ((P.mu_e(1) + P.psi)*(P.mu_f(2)*P.mu_m(1)*P.phi(1,2) + P.mu_f(1)*P.mu_m(2)*P.phi(2,1)))/(2*P.mu_f(2)*P.mu_m(2)*0.24*(P.mu_e(2) + P.psi))
+R0qu = (P.phi(1,2)*P.mu_m(1)*(P.mu_e(1) + P.psi)) / (0.5*P.mu_m(2)*(P.mu_e(2) + P.psi))
 
 % This has to be less than 1 to meet stability requirements
-uval = P.mu_f(1)*P.phi(2,1)*(P.mu_e(1) + P.psi)/(2*P.phi(1,1)*P.mu_f(2)*(P.mu_e(2) + P.psi))
+uval = P.mu_f(1)*P.phi(2,1)*(P.mu_e(1) + P.psi)/(2*0.24*P.mu_f(2)*(P.mu_e(2) + P.psi))
 
 
 
