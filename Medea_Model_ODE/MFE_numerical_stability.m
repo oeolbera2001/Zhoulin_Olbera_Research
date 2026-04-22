@@ -9,7 +9,7 @@ baseline_parameters;
 %% initial conditions
 %E1 = P.K * (1 - (P.mu_f(1) * (P.psi + P.mu_e(1))/((1/2) * P.ve(1)*P.phi(1)*P.psi)));
 E1 = P.K*(-2*P.mu_e(1)*P.mu_f(1) + (-2*P.mu_f(1) + P.phi(1,1))*P.psi)/ (P.phi(1,1)*P.psi);
-E2 = 0;
+E2 = 0.4;
 E3 = 0;
 F1 = 0.5*P.psi/P.mu_f(1)*E1;
 F2 = 0;
@@ -20,7 +20,7 @@ M3 = 0;
 
 X0 = [F1, F2, F3, M1, M2, M3, E1, E2, E3]; %inital conditions 
 tfinal = 10000;
-tspan = linspace(0,tfinal,500); % output time points
+tspan = linspace(0,tfinal,200); % output time points
 
 %% time integration
 [t, X] = ode45(@(t, X) ODE(t,X), tspan, X0);
@@ -29,6 +29,12 @@ tspan = linspace(0,tfinal,500); % output time points
 F1 = X(:,1);
 M1 = X(:,4);
 E1 = X(:,7);
+
+F2 = X(:,2);
+M2 = X(:,5);
+E2 = X(:,8);
+
+
 
 %% Conditions taken from analytical analysis
 
@@ -73,5 +79,17 @@ legend('E1', 'F1', 'M1');
 hold off;
 
 
-%% Checking stability via jacobian: 
-%Testing comment for commiting to github
+%% Heteroozygote plot
+
+figure_setups; 
+hold on
+% Plot E1, F1, M1 with different colors
+plot(t, E2, 'g-', 'LineWidth', 2, 'DisplayName', 'E1'); % Black for E1
+plot(t, F2, 'b-', 'LineWidth', 2, 'DisplayName', 'F1'); % Blue for F1
+plot(t, M2, 'r-', 'LineWidth', 2, 'DisplayName', 'M1'); % Red for M1
+
+
+xlabel('t')
+ylabel('frequency')
+legend('E2', 'F2', 'M2');
+hold off;

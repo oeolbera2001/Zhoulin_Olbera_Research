@@ -83,7 +83,7 @@ param_syms = [psi, mu_f1, mu_f2, mu_f3, mu_m1, mu_m2, mu_m3, ...
               mu_e1, mu_e2, mu_e3, mu_0, mu_1, phi11, K];
 
 param_vals = [P.psi, P.mu_f(1), P.mu_f(2), P.mu_f(3), P.mu_m(1), P.mu_m(2), P.mu_m(3), ...
-    P.mu_e(1), P.mu_e(2), P.mu_e(3), P.mu_0, P.mu_1, P.phi(1,1), P.K];
+    P.mu_e(1), P.mu_e(2), P.mu_e(3), P.mu_0, P.mu_1, P.phi11, P.K];
 
 % Testing jacobian stuff for plotting
 %njac = subs(J,[E1,E2,E3],[out.E1(1),out.E2(1),out.E3(1)])
@@ -102,9 +102,9 @@ E3_num = subs(E3_ss, param_syms, param_vals);
 
 n = length(E2_num);
 
-E2_plot = NaN(size(vf_vals));
-E3_plot = NaN(size(vf_vals));
-stab23 = NaN(size(vf_vals));
+E2_plot = NaN(4, length(vf_vals));
+E3_plot = NaN(4, length(vf_vals));
+stab23 = NaN(4, length(vf_vals));
 
 for i = 1:n
     for k = 1:length(vf_vals)
@@ -149,7 +149,6 @@ for i = 1:n
     E3_stable = E3_plot(i,:);
     vf_stable = vf_vals;
     
-
     E2_stable(stab23(i,:) ~= 1) = NaN;
     E3_stable(stab23(i,:) ~= 1) = NaN;
     vf_stable(stab23(i,:) ~= 1) = NaN;
