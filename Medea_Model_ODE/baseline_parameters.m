@@ -60,7 +60,7 @@ disp(M3_ss)
 G33 = (1/2) * P.ve(3) * (P.phi(3)/P.mu_f(3))* (P.psi / (P.psi + P.mu_e(3)));
 
 
-P.phi(1,1) = 0.5
+%P.phi(1,1) = 0.5
 %P.mu_f(1) = 0.84
 
 %P.phi(3,3) = 0.5

@@ -8,8 +8,8 @@ baseline_parameters;
 
 %% initial conditions
 %E1 = P.K * (1 - (P.mu_f(1) * (P.psi + P.mu_e(1))/((1/2) * P.ve(1)*P.phi(1)*P.psi)));
-E1 = P.K*(-2*P.mu_e(1)*P.mu_f(1) + (-2*P.mu_f(1) + P.phi(1,1))*P.psi)/ (P.phi(1,1)*P.psi);
-E2 = 0.4;
+E1 = P.K*(-2*P.mu_e(1)*P.mu_f(1) + (-2*P.mu_f(1) + P.phi(1,1))*P.psi)/ (P.phi(1,1)*P.psi)*0.9;
+E2 = 0;
 E3 = 0;
 F1 = 0.5*P.psi/P.mu_f(1)*E1;
 F2 = 0;
