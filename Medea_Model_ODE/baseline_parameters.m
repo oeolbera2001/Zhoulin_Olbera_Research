@@ -6,35 +6,35 @@ global P
 %P.phi0 = 1.2; %G33 about 1 
 %P.vf = [0.8, 0.9, 0.64]; %G33 about 1 
 
-P.phi0 = 1.5; %G33 about 2
-P.vf = [0.8, 0.9, 0.7]; %G33 about 2 
-P.vm = P.vf;
-P.ve = P.vf;
-
-for i = 1:3
-    for j = 1:3
-        P.phi(i,j) = P.phi0*P.vf(i)*P.vm(j);
-    end
-end
-
-P.phi11 = 1.5;
-% vf = 0.8;
-% 
-% P.vf = [1, vf, vf^2];
-% P.vm = [1, vf, vf^2];
-% P.ve = [1, vf, vf^2];
+% P.phi0 = 1.5; %G33 about 2
+% P.vf = [0.8, 0.9, 0.7]; %G33 about 2 
+% P.vm = P.vf;
+% P.ve = P.vf;
 % 
 % for i = 1:3
 %     for j = 1:3
-%         P.phi(i,j) = P.phi11 * P.vf(i) * P.vm(j);
+%         P.phi(i,j) = P.phi0*P.vf(i)*P.vm(j);
 %     end
 % end
 
-P.psi = 0.133;
+P.phi11 = 3.7;
+vf = 0.9;
+
+P.vf = [1, vf, vf^2];
+P.vm = [1, vf, vf^2];
+P.ve = [1, vf, vf^2];
+
+for i = 1:3
+    for j = 1:3
+        P.phi(i,j) = P.phi11 * P.vf(i) * P.vm(j);
+    end
+end
+
+P.psi = 0.1;
 
 P.mu_f = [1/14, 1/14, 1/14]; %G33 about 2
 P.mu_m = [1/10, 1/10, 1/10];
-P.mu_e = [1/10, 1/10, 1/10]; %G33 about 2
+P.mu_e = [0.088, 0.088, 0.088]; %G33 about 2
 
 %P.mu_f = [1/14, 1/14, 1/14]; %OG 
 %P.mu_e = [1/10, 1/10, 1/10]; %OG
@@ -43,7 +43,7 @@ P.mu_e = [1/10, 1/10, 1/10]; %G33 about 2
 %P.mu_e = [1/10, 1/10, 1/5]; %G33 about 1
 
 P.mu_0 = 0; %all non Medea offspring of Medea Het Mothers that live
-P.mu_1 = 1; %all Het Medea offspring of Medea Homo Mothers that live
+P.mu_1 = 0.8; %all Het Medea offspring of Medea Homo Mothers that live
 
 P.K = 100;
 

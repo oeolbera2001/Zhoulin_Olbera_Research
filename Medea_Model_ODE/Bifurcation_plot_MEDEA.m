@@ -1,9 +1,10 @@
 %% Variables
 clear;clc
+close all
 syms E1 E2 E3 F1 F2 F3 M1 M2 M3 NM NE 
 
 % Parameters
-syms psi mu_f1 mu_f2 mu_f3 mu_m1 mu_m2 mu_m3 phi11 phi12 phi21 phi22 phi13 phi23 phi32 phi33 phi31 mu_0 mu_1 mu_e1 mu_e2 mu_e3 K vf
+syms psi mu_f1 mu_f2 mu_f3 mu_m1 mu_m2 mu_m3 phi11 phi12 phi21 phi22 phi13 phi23 phi32 phi33 phi31 mu_e1 mu_e2 mu_e3 K vf
 
 %% Assumptions
 
@@ -14,7 +15,7 @@ mu_f3 = mu_f1;
 mu_m2 = mu_m1;
 mu_m3 = mu_m1;
 mu_0 = 0;
-mu_1 = 1;
+mu_1 = 4/5;
 
 %phi11 = 1;
 %vf = 0.8;
@@ -79,11 +80,11 @@ J = jacobian(F,X);
 
 %% First call and set parameter values
 baseline_parameters;
-param_syms = [psi, mu_f1, mu_f2, mu_f3, mu_m1, mu_m2, mu_m3, ...
-              mu_e1, mu_e2, mu_e3, mu_0, mu_1, phi11, K];
+param_syms = [psi,mu_f1, mu_m1, ...
+              mu_e1, phi11, K];
 
-param_vals = [P.psi, P.mu_f(1), P.mu_f(2), P.mu_f(3), P.mu_m(1), P.mu_m(2), P.mu_m(3), ...
-    P.mu_e(1), P.mu_e(2), P.mu_e(3), P.mu_0, P.mu_1, P.phi11, P.K];
+param_vals = [P.psi, P.mu_f(1), P.mu_m(1), ...
+    P.mu_e(1), P.phi(1,1), P.K];
 
 % Testing jacobian stuff for plotting
 %njac = subs(J,[E1,E2,E3],[out.E1(1),out.E2(1),out.E3(1)])
@@ -91,17 +92,24 @@ param_vals = [P.psi, P.mu_f(1), P.mu_f(2), P.mu_f(3), P.mu_m(1), P.mu_m(2), P.mu
 %njacnn = double(njacn)
 %rho = abs(real(eig(njacnn)))
 
-%% Plot of steady state's with vf vs. E2 vs. E3
+%% Evaluate
 
 vf_vals = linspace(0.01,1,100);
+E1_ss = out.E1;
 E2_ss = out.E2;
 E3_ss = out.E3;
 
+E1_num = subs(E1_ss, param_syms, param_vals);
 E2_num = subs(E2_ss, param_syms, param_vals);
 E3_num = subs(E3_ss, param_syms, param_vals);
 
+%% Filtering
+
+
+
 n = length(E2_num);
 
+E1_plot = NaN(4, length(vf_vals));
 E2_plot = NaN(4, length(vf_vals));
 E3_plot = NaN(4, length(vf_vals));
 stab23 = NaN(4, length(vf_vals));
@@ -109,28 +117,49 @@ stab23 = NaN(4, length(vf_vals));
 for i = 1:n
     for k = 1:length(vf_vals)
 
-        try
+        %try
+        tempE1 = subs(E1_num(i), vf, vf_vals(k));
+        tempE2 = subs(E2_num(i), vf, vf_vals(k));
+        tempE3 = subs(E3_num(i), vf, vf_vals(k));
+        
+        leftE1 = symvar(tempE1);
+        leftE2 = symvar(tempE2);
+        leftE3 = symvar(tempE3);
+        
+        tempE1 = subs(tempE1, leftE1, vf_vals(k));
+        tempE2 = subs(tempE2, leftE2, vf_vals(k));
+        tempE3 = subs(tempE3, leftE3, vf_vals(k));
 
-            E2_plot(i,k) = double(subs(E2_num(i), vf, vf_vals(k)));
-            E3_plot(i,k) = double(subs(E3_num(i), vf, vf_vals(k)));
-            
-            njac = subs(J,[E1,E2,E3],[out.E1(i),out.E2(i),out.E3(i)]);
-            njacn = subs(njac , [param_syms, vf], [param_vals,vf_vals(k)]);
-            rho = max(real(eig(double(njacn))));
-            disp(rho)
+        E1_plot(i,k) = double(tempE1);
+        E2_plot(i,k) = double(tempE2);
+        E3_plot(i,k) = double(tempE3);
 
-            if rho < 0
-                stab23(i,k) = 1; % Stable
-            else 
-                stab23(i,k) = 0; % Unstable
-            end
-
-        catch
-
+        if E1_plot(i,k) < 0 || E2_plot(i,k) < 0 || E3_plot(i,k) < 0
+            E1_plot(i,k) = NaN;
             E2_plot(i,k) = NaN;
             E3_plot(i,k) = NaN;
-            
         end
+
+        njac = subs(J,[E1,E2,E3],[E1_plot(i,k),E2_plot(i,k), E3_plot(i,k) ]);
+        njac = subs(njac , param_syms, param_vals);
+        leftover = symvar(njac);
+        njac = subs(njac, leftover, vf_vals(k));
+        
+        rho = max(real(eig(double(njac))));
+        
+        if rho < 0
+
+            stab23(i,k) = 1; % Stable
+        else 
+            stab23(i,k) = 0; % Unstable
+        end
+
+        % catch
+        % 
+        %     E2_plot(i,k) = NaN;
+        %     E3_plot(i,k) = NaN;
+        % 
+        % end
 
     end
 
@@ -143,7 +172,6 @@ grid on
 view(3)
 
 for i = 1:n
-
     % Stable
     E2_stable = E2_plot(i,:);
     E3_stable = E3_plot(i,:);
@@ -170,169 +198,190 @@ for i = 1:n
 end
 
 axis([0, 1, -1, 100, -1, 100])
-xlabel('v_f')
-ylabel('E_2')
-zlabel('E_3')
+xlabel('v_f','Interpreter','none')
+ylabel('E_2','Interpreter','none')
+zlabel('E_3','Interpreter','none')
 title('Bifurcation Plot')
-legend('Stable','Unstable')
+
 
 
 
 %% vf vs E_1 vs E_3
 
-vf_vals = linspace(0,1,200);
-E1_ss = out.E1;
-
-E1_num = subs(E1_ss, param_syms, param_vals);
-E3_num = subs(E3_ss, param_syms, param_vals);
-
-n = length(E2_num);
-
-figure
-hold on
-grid on 
-view(3)
-
-for i = 1:n
-
-    E1_plot = NaN(size(vf_vals));
-    E3_plot = NaN(size(vf_vals));
-
-    for k = 1:length(vf_vals)
-        try
-            E1_plot(k) = double(subs(E1_num(i), vf, vf_vals(k)));
-            E3_plot(k) = double(subs(E3_num(i), vf, vf_vals(k)));
-        catch
-            E1_plot(k) = NaN;
-            E3_plot(k) = NaN;
-        end
-    end
-
-    plot3(vf_vals, E1_plot, E3_plot)
-end
-
-axis([0 1 0 66 0 66])
-xlabel('v_f')
-ylabel('E_1')
-zlabel('E_3')
-title('Bifurcation plot')
+% vf_vals = linspace(0,1,200);
+% E1_ss = out.E1;
+% 
+% E1_num = subs(E1_ss, param_syms, param_vals);
+% E3_num = subs(E3_ss, param_syms, param_vals);
+% 
+% n = length(E2_num);
+% 
+% figure
+% hold on
+% grid on 
+% view(3)
+% 
+% for i = 1:n
+% 
+%     E1_plot = NaN(size(vf_vals));
+%     E3_plot = NaN(size(vf_vals));
+% 
+%     for k = 1:length(vf_vals)
+%         try
+%             E1_plot(k) = double(subs(E1_num(i), vf, vf_vals(k)));
+%             E3_plot(k) = double(subs(E3_num(i), vf, vf_vals(k)));
+%         catch
+%             E1_plot(k) = NaN;
+%             E3_plot(k) = NaN;
+%         end
+%     end
+% 
+%     plot3(vf_vals, E1_plot, E3_plot)
+% end
+% 
+% axis([0 1 0 66 0 66])
+% xlabel('v_f')
+% ylabel('E_1')
+% zlabel('E_3')
+% title('Bifurcation plot')
 
 %% Updaated vf vs. E1 vs. E3
 
-vf_vals = linspace(0.01,1,100);
-E1_ss = out.E1;
-E3_ss = out.E3;
-
-E1_num = subs(E1_ss, param_syms, param_vals);
-E3_num = subs(E3_ss, param_syms, param_vals);
-
-n = length(E2_num);
-
-E1_plot = NaN(size(vf_vals));
-E3_plot = NaN(size(vf_vals));
-stab13 = NaN(size(vf_vals));
-
-
-for i = 1:n
-    for k = 1:length(vf_vals)
-
-        try
-
-            E1_plot(i,k) = double(subs(E1_num(i), vf, vf_vals(k)));
-            E3_plot(i,k) = double(subs(E3_num(i), vf, vf_vals(k)));
-            
-            njac = subs(J,[E1,E2,E3],[out.E1(i),out.E2(i),out.E3(i)]);
-            njacn = subs(njac , [param_syms, vf], [param_vals,vf_vals(k)]);
-            rho = max(real(eig(double(njacn))));
-            
-            disp(rho)
-
-            if rho < 0
-                stab13(i,k) = 1; % Stable
-            else 
-                stab13(i,k) = 0; % Unstable
-            end
-
-        catch
-
-            E1_plot(i,k) = NaN;
-            E3_plot(i,k) = NaN;
-            
-        end
-
-    end
-
-   
-end
-
-figure
-hold on
-grid on
-view(3)
-
-for i = 1:n
-
-    % Stable
-    E1_stable = E1_plot(i,:);
-    E3_stable = E3_plot(i,:);
-    vf_stable = vf_vals;
-
-    E1_stable(stab13(i,:) ~= 1) = NaN;
-    E3_stable(stab13(i,:) ~= 1) = NaN;
-    vf_stable(stab13(i,:) ~= 1) = NaN;
-
-    plot3(vf_stable, E1_stable, E3_stable, 'b-', 'LineWidth', 2)
-
-    % Unstable
-    E1_unstable = E1_plot(i,:);
-    E3_unstable = E3_plot(i,:);
-    vf_unstable = vf_vals;
-
-    E1_unstable(stab13(i,:) ~= 0) = NaN;
-    E3_unstable(stab13(i,:) ~= 0) = NaN;
-    vf_unstable(stab13(i,:) ~= 0) = NaN;
-
-    plot3(vf_unstable, E1_unstable, E3_unstable, 'r--', 'LineWidth', 2)
-
-end
-
-axis([0, 1, -1, 72, -1, 72])
-xlabel('v_f')
-ylabel('E_1')
-zlabel('E_3')
-title('Bifurcation Plot')
-legend('Stable','Unstable')
+% vf_vals = linspace(0.01,1,100);
+% E1_ss = out.E1;
+% E3_ss = out.E3;
+% 
+% E1_num = subs(E1_ss, param_syms, param_vals);
+% E3_num = subs(E3_ss, param_syms, param_vals);
+% 
+% n = length(E2_num);
+% 
+% E1_plot = NaN(size(vf_vals));
+% E3_plot = NaN(size(vf_vals));
+% stab13 = NaN(size(vf_vals));
+% 
+% 
+% for i = 1:n
+%     for k = 1:length(vf_vals)
+% 
+%         %try
+% 
+%         tempE1 = subs(E1_num(i), vf, vf_vals(k));
+%         tempE3 = subs(E3_num(i), vf, vf_vals(k));
+% 
+%         leftE1 = symvar(tempE1);
+%         leftE3 = symvar(tempE3);
+% 
+%         tempE1 = subs(tempE1, leftE1, vf_vals(k));
+%         tempE3 = subs(tempE3, leftE3, vf_vals(k));
+% 
+%         E1_plot(i,k) = double(tempE1);
+%         E3_plot(i,k) = double(tempE3);
+% 
+%         njac = subs(J,[E1,E2,E3],[out.E1(i),out.E2(i),out.E3(i)]);
+%         njac = subs(njac , param_syms, param_vals);
+%         leftover = symvar(njac);
+%         njac = subs(njac, leftover, vf_vals(k));
+% 
+%         rho = max(real(eig(double(njacn))));
+% 
+%         disp(rho)
+% 
+%         if rho < 0
+%             stab13(i,k) = 1; % Stable
+%         else 
+%             stab13(i,k) = 0; % Unstable
+%         end
+% 
+%         % catch
+%         % 
+%         %     E1_plot(i,k) = NaN;
+%         %     E3_plot(i,k) = NaN;
+%         % 
+%         % end
+% 
+%     end
+% 
+% 
+% end
+% 
+% figure
+% hold on
+% grid on
+% view(3)
+% 
+% for i = 1:n
+% 
+%     % Stable
+%     E1_stable = E1_plot(i,:);
+%     E3_stable = E3_plot(i,:);
+%     vf_stable = vf_vals;
+% 
+%     E1_stable(stab13(i,:) ~= 1) = NaN;
+%     E3_stable(stab13(i,:) ~= 1) = NaN;
+%     vf_stable(stab13(i,:) ~= 1) = NaN;
+% 
+%     plot3(vf_stable, E1_stable, E3_stable, 'b-', 'LineWidth', 2)
+% 
+%     % Unstable
+%     E1_unstable = E1_plot(i,:);
+%     E3_unstable = E3_plot(i,:);
+%     vf_unstable = vf_vals;
+% 
+%     E1_unstable(stab13(i,:) ~= 0) = NaN;
+%     E3_unstable(stab13(i,:) ~= 0) = NaN;
+%     vf_unstable(stab13(i,:) ~= 0) = NaN;
+% 
+%     plot3(vf_unstable, E1_unstable, E3_unstable, 'r--', 'LineWidth', 2)
+% 
+% end
+% 
+% axis([0, 1, -1, 72, -1, 72])
+% xlabel('v_f')
+% ylabel('E_1')
+% zlabel('E_3')
+% title('Bifurcation Plot')
+% legend('Stable','Unstable')
 
 
 
 
 %% Eigenvalues and stability
 
-Xeq = [out.E1;out.E2;out.E3];
-eig_val = sym(zeros(3,4));
-
-for i = 1:4
-
-    temp_Xeq = [Xeq(i), Xeq(i+4), Xeq(i+8)];
-    J_eq2 = simplify(subs(J,X,temp_Xeq));
-    eig_temp = eig(J_eq2);
-    eig_val(:,i) = eig_temp;
-
-end
-
-
-
-%% TODO 
-%for loop for different Vf values
-% for plot, vf is x-axis, y-axis is medea wild-type egg, z-axis is medea
-% homozygous.
-% Do not worry about stabilty just steady states
-%reach out to event organizers to cancel poster pres
+% Xeq = [out.E1;out.E2;out.E3];
+% eig_val = sym(zeros(3,4));
+% 
+% for i = 1:4
+% 
+%     temp_Xeq = [Xeq(i), Xeq(i+4), Xeq(i+8)];
+%     J_eq2 = simplify(subs(J,X,temp_Xeq));
+%     eig_temp = eig(J_eq2);
+%     eig_val(:,i) = eig_temp;
+% 
+% end
 
 
+%% This has not been verified
+% tol = 1e-6;
 
-
-
+% for a = 1:4
+%     for b = a+1:4
+% 
+%         dist = sqrt((E2_plot(a,:) - E2_plot(b,:)).^2 + ...
+%                     (E3_plot(a,:) - E3_plot(b,:)).^2);
+% 
+%         idx = find(dist < tol);
+% 
+%         if ~isempty(idx)
+%             fprintf('Branches %d and %d meet near:\n', a, b)
+% 
+%             for j = idx
+%                 fprintf('vf = %.6f, E2 = %.6f, E3 = %.6f\n', ...
+%                         vf_vals(j), E2_plot(a,j), E3_plot(a,j));
+%             end
+%         end
+%     end
+% end
 
 
 
