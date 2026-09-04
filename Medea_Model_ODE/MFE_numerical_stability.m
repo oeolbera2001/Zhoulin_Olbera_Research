@@ -1,5 +1,5 @@
 clearvars
-close all
+%close all
 clc
 
 global P
@@ -8,18 +8,19 @@ baseline_parameters;
 
 %% initial conditions
 %E1 = P.K * (1 - (P.mu_f(1) * (P.psi + P.mu_e(1))/((1/2) * P.ve(1)*P.phi(1)*P.psi)));
-E1 = P.K*(-2*P.mu_e(1)*P.mu_f(1) + (-2*P.mu_f(1) + P.phi(1,1))*P.psi)/ (P.phi(1,1)*P.psi);
-E2 = 0.4;
-E3 = 0;
+%E1 = P.K*(-2*P.mu_e(1)*P.mu_f(1) + (-2*P.mu_f(1) + P.phi(1,1))*P.psi)/ (P.phi(1,1)*P.psi);
+E1 = 10.5113;
+E2 = 44.9624;
+E3 = 21.9543;
 F1 = 0.5*P.psi/P.mu_f(1)*E1;
-F2 = 0;
-F3 = 0;
+F2 = 0.1;
+F3 = 0.1;
 M1 = 0.5*P.psi/P.mu_m(1)*E1;
-M2 = 0;
-M3 = 0;
+M2 = 0.1;
+M3 = 0.1;
 
 X0 = [F1, F2, F3, M1, M2, M3, E1, E2, E3]; %inital conditions 
-tfinal = 10000;
+tfinal = 5000;
 tspan = linspace(0,tfinal,200); % output time points
 
 %% time integration

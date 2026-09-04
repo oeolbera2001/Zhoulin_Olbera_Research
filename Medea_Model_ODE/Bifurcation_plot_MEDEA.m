@@ -105,13 +105,12 @@ E3_num = subs(E3_ss, param_syms, param_vals);
 
 %% Filtering
 
-
-
 n = length(E2_num);
 
 E1_plot = NaN(4, length(vf_vals));
 E2_plot = NaN(4, length(vf_vals));
 E3_plot = NaN(4, length(vf_vals));
+stab13 = NaN(4,length(vf_vals));
 stab23 = NaN(4, length(vf_vals));
 
 for i = 1:n
@@ -139,20 +138,31 @@ for i = 1:n
             E2_plot(i,k) = NaN;
             E3_plot(i,k) = NaN;
         end
-
+        
+        % Jacobian 
         njac = subs(J,[E1,E2,E3],[E1_plot(i,k),E2_plot(i,k), E3_plot(i,k) ]);
         njac = subs(njac , param_syms, param_vals);
         leftover = symvar(njac);
         njac = subs(njac, leftover, vf_vals(k));
         
+        % Spectral radius
         rho = max(real(eig(double(njac))));
         
+        % Check for stability
         if rho < 0
-
             stab23(i,k) = 1; % Stable
         else 
             stab23(i,k) = 0; % Unstable
         end
+
+        % Check for stability
+        if rho < 0
+            stab13(i,k) = 1; % Stable
+        else 
+            stab13(i,k) = 0; % Unstable
+        end
+
+
 
         % catch
         % 
@@ -197,13 +207,89 @@ for i = 1:n
 
 end
 
+axis([0, 1, -1, 100, -1, 92])
+xlabel('$v_f$','Interpreter','latex','FontSize',25)
+ylabel('$E_1$','Interpreter','latex','FontSize',25)
+zlabel('$E_2$','Interpreter','latex','FontSize',25)
+title('$E_1$ vs $E_2$','Interpreter', 'latex', 'FontSize',30)
+
+%% Plot for vf vs E_1 vs E_3
+
+figure
+hold on
+grid on
+view(3)
+
+for i = 1:n
+    % Stable
+    E1_stable = E1_plot(i,:);
+    E3_stable = E3_plot(i,:);
+    vf_stable = vf_vals;
+    
+    E1_stable(stab13(i,:) ~= 1) = NaN;
+    E3_stable(stab13(i,:) ~= 1) = NaN;
+    vf_stable(stab13(i,:) ~= 1) = NaN;
+
+    plot3(vf_vals, E1_stable, E3_stable, 'b-', 'LineWidth', 2)
+
+
+    % Unstable
+    E1_unstable = E1_plot(i,:);
+    E3_unstable = E3_plot(i,:);
+    vf_unstable = vf_vals;
+
+    E1_unstable(stab13(i,:) ~= 0) = NaN;
+    E3_unstable(stab13(i,:) ~= 0) = NaN;
+    vf_unstable(stab13(i,:) ~= 0) = NaN;
+
+    plot3(vf_vals, E1_unstable, E3_unstable, 'r--', 'LineWidth', 2)
+
+end
+
 axis([0, 1, -1, 100, -1, 100])
 xlabel('v_f','Interpreter','none')
-ylabel('E_2','Interpreter','none')
+ylabel('E_1','Interpreter','none')
 zlabel('E_3','Interpreter','none')
 title('Bifurcation Plot')
 
+%% Plot vf vs E1 vs E2
 
+figure
+hold on
+grid on
+view(3)
+
+for i = 1:n
+    % Stable
+    E1_stable = E1_plot(i,:);
+    E2_stable = E2_plot(i,:);
+    vf_stable = vf_vals;
+    
+    E1_stable(stab13(i,:) ~= 1) = NaN;
+    E2_stable(stab13(i,:) ~= 1) = NaN;
+    vf_stable(stab13(i,:) ~= 1) = NaN;
+
+    plot3(vf_vals, E1_stable, E2_stable, 'b-', 'LineWidth', 2)
+
+
+    % Unstable
+    E1_unstable = E1_plot(i,:);
+    E2_unstable = E2_plot(i,:);
+    vf_unstable = vf_vals;
+
+    E1_unstable(stab13(i,:) ~= 0) = NaN;
+    E2_unstable(stab13(i,:) ~= 0) = NaN;
+    vf_unstable(stab13(i,:) ~= 0) = NaN;
+
+    plot3(vf_vals, E1_unstable, E2_unstable, 'r--', 'LineWidth', 2)
+
+end
+
+axis([0, 1, -1, 100, -1, 50])
+xlabel('$v_f$','Interpreter','latex','FontSize', 20)
+ylabel('$E_0$','Interpreter','latex','FontSize', 20)
+zlabel('$E_1$','Interpreter','latex','FontSize', 20)
+title('$E_0$ vs $E_1$','Interpreter','latex','FontSize', 30)
 
 
 %% vf vs E_1 vs E_3

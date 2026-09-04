@@ -1,5 +1,5 @@
 clearvars
-close all
+%close all
 clc
 
 global P
@@ -7,19 +7,28 @@ global P
 baseline_parameters;
 
 %% initial conditions
+% From bifurcation plot: E1 = 10.5113, E2 = 44.9624, E3 = 21.9543, vf =
+% 0.64 for coexistence equilibrium
+
+%For the reversal, I chose vf = 0.64, E2 = 24.9075, E3 = 42.7556 from the
+%bifrucation diagram in the MM, M+ equilibrium.
+
+R = 30; %The amount of wild-type released back into the population for reversal
+
 E1 = 0;
-E2 = 0.4;
-E3 = P.K * (-2*P.mu_e(3)*P.mu_f(3) + (-2*P.mu_f(3)+P.phi(3,3))*P.psi)/(P.phi(3,3)*P.psi);
-F1 = 0;
-F2 = 0;
+E2 = 24.9075;
+%E3 = P.K * (-2*P.mu_e(3)*P.mu_f(3) + (-2*P.mu_f(3)+P.phi(3,3))*P.psi)/(P.phi(3,3)*P.psi);
+E3 = 42.7556;
+F1 = 0.5*R;
+F2 = 0.5*P.psi/P.mu_f(2)*E2;
 F3 = 0.5*P.psi/P.mu_f(3)*E3;
-M1 = 0;
-M2 = 0;
+M1 = 0.5*R;
+M2 = 0.5*P.psi/P.mu_m(2)*E2;
 M3 = 0.5*P.psi/P.mu_m(3)*E3;
 
 X0 = [F1, F2, F3, M1, M2, M3, E1, E2, E3]; %inital conditions 
-tfinal = 10000;
-tspan = linspace(0,tfinal,500); % output time points
+tfinal = 2000;
+tspan = linspace(0,tfinal,1000); % output time points
 
 %% time integration
 [t, X] = ode45(@(t, X) ODE(t,X), tspan, X0);
@@ -32,6 +41,10 @@ E3 = X(:,9);
 F2 = X(:,2);
 M2 = X(:,5);
 E2 = X(:,8);
+
+F1 = X(:,1);
+M1 = X(:,4);
+E1 = X(:,7);
 %% Conditions for stability MCE from analytical analysis
 
 % Conditions for A22 block 
@@ -72,7 +85,7 @@ yline(M3_ss, 'r--', 'LineWidth', 1, 'Label', 'M3 Steady State', 'Color', 'r'); %
 
 
 xlabel('t')
-ylabel('frequency')
+ylabel('Population Size')
 legend('E3', 'F3', 'M3');
 hold off;
 
@@ -101,13 +114,30 @@ ylabel('frequency')
 legend('E2', 'F2', 'M2');
 hold off;
 
+%% Egg population plot
 
-%% Notes:
+figure_setups; 
+hold on
+% Plot E2, F2, M2 with different colors
+plot(t, E1, 'g-', 'LineWidth', 2, 'DisplayName', 'E0'); % Black for E2
+plot(t, E2, 'b-', 'LineWidth', 2, 'DisplayName', 'E1'); % Blue for F2
+plot(t, E3, 'r-', 'LineWidth', 2, 'DisplayName', 'E2'); % Red for M2
 
-% When I introduce some heterozygote population, the MCE population drops,
-% but it ends up converging to a value, and heterozygotes increase, and
-% also converge. This looks like the no non-medea equilibrium. This aligns
-% with the ward paper stating it was an unstable steady state, because
-% while it is stable without any wild-type frequencies, it is unstable when
-% any non-medea alleles are introduced.
+% Steady-state values
+E1_ss = P.K * (-2*P.mu_e(1)*P.mu_f(1) + (-2*P.mu_f(1)+P.phi(1,1))*P.psi)/(P.phi(1,1)*P.psi); 
+F1_ss = 0.5 * P.psi / P.mu_f(1) * E1_ss;
+M1_ss = 0.5 * P.psi / P.mu_m(1) * E1_ss;
+
+% Add horizontal lines for steady-state values with different colors
+%yline(E1_ss, 'g--', 'LineWidth', 1, 'Label', 'E1 Steady State', 'Color', 'g'); % Green for E1 SS
+%yline(F1_ss, 'b--', 'LineWidth', 1, 'Label', 'F1 Steady State', 'Color', 'b'); % Blue for F1 SS
+%yline(M1_ss, 'r--', 'LineWidth', 1, 'Label', 'M1 Steady State', 'Color', 'r'); % Red for M1 SS
+
+
+xlabel('$t$', 'Interpreter','latex')
+ylabel('Population Size', 'Interpreter', 'latex')
+legend('$E0$', '$E1$', '$E2$','Interpreter', 'latex', 'Location','northwest');
+hold off;
+
+
 
