@@ -5,18 +5,18 @@ clc
 global P
 
 baseline_parameters;
+Bifurcation_plot_MEDEA;
 
 %% initial conditions
 
 %For the reversal, I chose vf = 0.64, E2 = 24.9075, E3 = 42.7556 from the
 %bifrucation diagram in the MM, M+ equilibrium.
 
-R = 30; %The amount of wild-type released back into the population for reversal
+R = 25; %The amount of wild-type released back into the population for reversal
 
 E1 = 0;
-E2 = 24.9075;
-%E3 = P.K * (-2*P.mu_e(3)*P.mu_f(3) + (-2*P.mu_f(3)+P.phi(3,3))*P.psi)/(P.phi(3,3)*P.psi);
-E3 = 42.7556;
+E2 = 23.1866;
+E3 = 51.6948;
 F1 = 0.5*R;
 F2 = 0.5*P.psi/P.mu_f(2)*E2;
 F3 = 0.5*P.psi/P.mu_f(3)*E3;
@@ -45,19 +45,19 @@ M1 = X(:,4);
 E1 = X(:,7);
 %% Conditions for stability MCE from analytical analysis
 
-% Conditions for A22 block 
-
-% Det B11 value had to be less than 1 for stability
-detB11 = (P.mu_f(3)*P.phi(2,3)*(P.mu_e(3) + P.psi))/(2*P.mu_f(2)*P.phi(3,3)*(P.mu_e(2) + P.psi))
-
-% has to be > 1 
-product_matrix = ((P.mu_f(3)*P.mu_m(2)*P.phi(2,3)+P.mu_1*P.mu_f(2)*P.mu_m(3)*P.phi(3,2))*(P.mu_e(3)+P.psi))/(2*P.phi(3,3)*P.mu_f(2)*P.mu_m(2)*(P.mu_e(2)+P.psi))
-
-
-% A22 matrix consitions
-
-% G33 > 0 for stability condition to be met
-G33 = (P.phi(3,3)*P.psi)/(2*P.mu_f(3)*(P.mu_e(3) + P.psi))
+% % Conditions for A22 block 
+% 
+% % Det B11 value had to be less than 1 for stability
+% detB11 = (P.mu_f(3)*P.phi(2,3)*(P.mu_e(3) + P.psi))/(2*P.mu_f(2)*P.phi(3,3)*(P.mu_e(2) + P.psi))
+% 
+% % has to be > 1 
+% product_matrix = ((P.mu_f(3)*P.mu_m(2)*P.phi(2,3)+P.mu_1*P.mu_f(2)*P.mu_m(3)*P.phi(3,2))*(P.mu_e(3)+P.psi))/(2*P.phi(3,3)*P.mu_f(2)*P.mu_m(2)*(P.mu_e(2)+P.psi))
+% 
+% 
+% % A22 matrix consitions
+% 
+% % G33 > 0 for stability condition to be met
+% G33 = (P.phi(3,3)*P.psi)/(2*P.mu_f(3)*(P.mu_e(3) + P.psi))
 
 
 %% ploting frequncies 
@@ -133,3 +133,47 @@ xlabel('$t$', 'Interpreter','latex')
 ylabel('Population Size', 'Interpreter', 'latex')
 legend('$E0$', '$E1$', '$E2$','Interpreter', 'latex', 'Location','northwest');
 hold off;
+
+
+%% Ploting to find min introduction populations (R)
+
+% vf_vec = 0.02:0.02:1;
+% r_vec = 1:1:50;
+% min_r = [];
+% 
+% 
+% for i = 1:length(vf_vec)
+%     P.vf = [1,vf_vec(i),vf_vec(i)^2];
+%     disp(P.vf)
+%     for j = 1:length(r_vec) 
+% 
+%         r_temp = r_vec(j); %The amount of wild-type released back into the population for reversal
+% 
+%         E1 = 0;
+%         E2 = 24.9075;
+%         E3 = 42.7556;
+%         F1 = 0.5*r_temp;
+%         F2 = 0.5*P.psi/P.mu_f(2)*E2;
+%         F3 = 0.5*P.psi/P.mu_f(3)*E3;
+%         M1 = 0.5*r_temp;
+%         M2 = 0.5*P.psi/P.mu_m(2)*E2;
+%         M3 = 0.5*P.psi/P.mu_m(3)*E3;
+% 
+% 
+%         X0 = [F1, F2, F3, M1, M2, M3, E1, E2, E3]; %inital conditions 
+%         tfinal = 1000;
+%         tspan = linspace(0,tfinal,1000); % output time points
+% 
+%         [t, X] = ode45(@(t, X) ODE(t,X), tspan, X0);
+%         %disp(X)
+% 
+%         E1_temp = X(:,7);
+%         E3_temp = X(:,9);
+% 
+%         if (E1_temp(1000) > 1) && (E3_temp(1000) < 1e-2)
+%             min_r = [min_r, r_temp];
+%             break;
+% 
+%         end
+%     end
+% end

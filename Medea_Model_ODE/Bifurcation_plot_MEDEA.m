@@ -215,42 +215,42 @@ title('$E_1$ vs $E_2$','Interpreter', 'latex', 'FontSize',30)
 
 %% Plot for vf vs E_1 vs E_3
 
-figure
-hold on
-grid on
-view(3)
-
-for i = 1:n
-    % Stable
-    E1_stable = E1_plot(i,:);
-    E3_stable = E3_plot(i,:);
-    vf_stable = vf_vals;
-    
-    E1_stable(stab13(i,:) ~= 1) = NaN;
-    E3_stable(stab13(i,:) ~= 1) = NaN;
-    vf_stable(stab13(i,:) ~= 1) = NaN;
-
-    plot3(vf_vals, E1_stable, E3_stable, 'b-', 'LineWidth', 2)
-
-
-    % Unstable
-    E1_unstable = E1_plot(i,:);
-    E3_unstable = E3_plot(i,:);
-    vf_unstable = vf_vals;
-
-    E1_unstable(stab13(i,:) ~= 0) = NaN;
-    E3_unstable(stab13(i,:) ~= 0) = NaN;
-    vf_unstable(stab13(i,:) ~= 0) = NaN;
-
-    plot3(vf_vals, E1_unstable, E3_unstable, 'r--', 'LineWidth', 2)
-
-end
-
-axis([0, 1, -1, 100, -1, 100])
-xlabel('v_f','Interpreter','none')
-ylabel('E_1','Interpreter','none')
-zlabel('E_3','Interpreter','none')
-title('Bifurcation Plot')
+% figure
+% hold on
+% grid on
+% view(3)
+% 
+% for i = 1:n
+%     % Stable
+%     E1_stable = E1_plot(i,:);
+%     E3_stable = E3_plot(i,:);
+%     vf_stable = vf_vals;
+% 
+%     E1_stable(stab13(i,:) ~= 1) = NaN;
+%     E3_stable(stab13(i,:) ~= 1) = NaN;
+%     vf_stable(stab13(i,:) ~= 1) = NaN;
+% 
+%     plot3(vf_vals, E1_stable, E3_stable, 'b-', 'LineWidth', 2)
+% 
+% 
+%     % Unstable
+%     E1_unstable = E1_plot(i,:);
+%     E3_unstable = E3_plot(i,:);
+%     vf_unstable = vf_vals;
+% 
+%     E1_unstable(stab13(i,:) ~= 0) = NaN;
+%     E3_unstable(stab13(i,:) ~= 0) = NaN;
+%     vf_unstable(stab13(i,:) ~= 0) = NaN;
+% 
+%     plot3(vf_vals, E1_unstable, E3_unstable, 'r--', 'LineWidth', 2)
+% 
+% end
+% 
+% axis([0, 1, -1, 100, -1, 100])
+% xlabel('v_f','Interpreter','none')
+% ylabel('E_1','Interpreter','none')
+% zlabel('E_3','Interpreter','none')
+% title('Bifurcation Plot')
 
 %% Plot vf vs E1 vs E2
 
