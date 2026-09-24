@@ -19,10 +19,10 @@ E1 = 0;
 E2 = 24.9075;
 %E3 = P.K * (-2*P.mu_e(3)*P.mu_f(3) + (-2*P.mu_f(3)+P.phi(3,3))*P.psi)/(P.phi(3,3)*P.psi);
 E3 = 42.7556;
-F1 = 0.5*R;
+F1 = 0;
 F2 = 0.5*P.psi/P.mu_f(2)*E2;
 F3 = 0.5*P.psi/P.mu_f(3)*E3;
-M1 = 0.5*R;
+M1 = 0;
 M2 = 0.5*P.psi/P.mu_m(2)*E2;
 M3 = 0.5*P.psi/P.mu_m(3)*E3;
 

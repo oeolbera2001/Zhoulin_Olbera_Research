@@ -21,8 +21,8 @@ M2 = 0;
 M3 = 0;
 
 X0 = [F1, F2, F3, M1, M2, M3, E1, E2, E3]; %inital conditions 
-tfinal = 1200;
-tspan = linspace(0,tfinal,1000); % output time points
+tfinal = 1500;
+tspan = linspace(0,tfinal,1500); % output time points
 
 %% time integration
 [t, X] = ode45(@(t, X) ODE(t,X), tspan, X0);
@@ -120,9 +120,9 @@ F1_ss = 0.5 * P.psi / P.mu_f(1) * E1_ss;
 M1_ss = 0.5 * P.psi / P.mu_m(1) * E1_ss;
 
 % Add horizontal lines for steady-state values with different colors
-%yline(E1_ss, 'g--', 'LineWidth', 1, 'Label', 'E1 Steady State', 'Color', 'g'); % Green for E1 SS
-%yline(F1_ss, 'b--', 'LineWidth', 1, 'Label', 'F1 Steady State', 'Color', 'b'); % Blue for F1 SS
-%yline(M1_ss, 'r--', 'LineWidth', 1, 'Label', 'M1 Steady State', 'Color', 'r'); % Red for M1 SS
+yline(E1_ss, 'g--', 'LineWidth', 1, 'Label', 'E1 Steady State', 'Color', 'g'); % Green for E1 SS
+yline(F1_ss, 'b--', 'LineWidth', 1, 'Label', 'F1 Steady State', 'Color', 'b'); % Blue for F1 SS
+yline(M1_ss, 'r--', 'LineWidth', 1, 'Label', 'M1 Steady State', 'Color', 'r'); % Red for M1 SS
 
 
 xlabel('$t$', 'Interpreter','latex')
@@ -130,6 +130,9 @@ ylabel('Population Size', 'Interpreter', 'latex')
 legend('$E_{0}$', '$F_{0}$', '$M_{0}$','Interpreter', 'latex', 'Location','northwest');
 hold off;
 
+%% Simulation with equilibrium and perturbation combined
+
+eq_store = forward_medea_function(E1, E2, E3, F1, F2, F3, M1, M2, M3, tfinal);
 
 % %% Ploting to find max introduction populations (R)
 % 
