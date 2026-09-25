@@ -8,7 +8,7 @@ baseline_parameters;
 
 %% initial conditions
 
-R = 50; %The amount of wild-type released back into the population for reversal
+R = 70; %The amount of wild-type released back into the population for reversal
 
 E1 = 92.7413;
 E2 = 0;
@@ -17,7 +17,7 @@ F1 = 0.5*P.psi/P.mu_f(1)*E1;
 F2 = 0;
 F3 = 0;
 M1 = 0.5*P.psi/P.mu_m(1)*E1;
-M2 = 0;
+M2 = 0.;
 M3 = 0;
 
 X0 = [F1, F2, F3, M1, M2, M3, E1, E2, E3]; %inital conditions 
@@ -111,8 +111,8 @@ figure_setups;
 hold on
 % Plot E2, F2, M2 with different colors
 plot(t, E1, 'g-', 'LineWidth', 2, 'DisplayName', 'E0'); % Black for E2
-plot(t, F1, 'b-', 'LineWidth', 2, 'DisplayName', 'F0'); % Blue for F2
-plot(t, M1, 'r-', 'LineWidth', 2, 'DisplayName', 'M0'); % Red for M2
+plot(t, E2, 'b-', 'LineWidth', 2, 'DisplayName', 'F0'); % Blue for F2
+plot(t, E3, 'r-', 'LineWidth', 2, 'DisplayName', 'M0'); % Red for M2
 
 % Steady-state values
 E1_ss = P.K * (-2*P.mu_e(1)*P.mu_f(1) + (-2*P.mu_f(1)+P.phi(1,1))*P.psi)/(P.phi(1,1)*P.psi); 
@@ -120,21 +120,24 @@ F1_ss = 0.5 * P.psi / P.mu_f(1) * E1_ss;
 M1_ss = 0.5 * P.psi / P.mu_m(1) * E1_ss;
 
 % Add horizontal lines for steady-state values with different colors
-yline(E1_ss, 'g--', 'LineWidth', 1, 'Label', 'E1 Steady State', 'Color', 'g'); % Green for E1 SS
-yline(F1_ss, 'b--', 'LineWidth', 1, 'Label', 'F1 Steady State', 'Color', 'b'); % Blue for F1 SS
-yline(M1_ss, 'r--', 'LineWidth', 1, 'Label', 'M1 Steady State', 'Color', 'r'); % Red for M1 SS
+% yline(E1_ss, 'g--', 'LineWidth', 1, 'Label', 'E1 Steady State', 'Color', 'g'); % Green for E1 SS
+% yline(F1_ss, 'b--', 'LineWidth', 1, 'Label', 'F1 Steady State', 'Color', 'b'); % Blue for F1 SS
+% yline(M1_ss, 'r--', 'LineWidth', 1, 'Label', 'M1 Steady State', 'Color', 'r'); % Red for M1 SS
 
 
 xlabel('$t$', 'Interpreter','latex')
 ylabel('Population Size', 'Interpreter', 'latex')
-legend('$E_{0}$', '$F_{0}$', '$M_{0}$','Interpreter', 'latex', 'Location','northwest');
+legend('$E_{0}$', '$E_{1}$', '$E_{2}$','Interpreter', 'latex', 'Location','northwest');
 hold off;
 
 %% Simulation with equilibrium and perturbation combined
 
-eq_store = forward_medea_function(E1, E2, E3, F1, F2, F3, M1, M2, M3, tfinal);
+% eq_store = forward_medea_function(E1, E2, E3, F1, F2, F3, M1, M2, M3, tfinal);
+% pert_store = forward_medea_function(E1, E2, E3, F1, R, F3, M1, R, M3, tfinal);
 
-% %% Ploting to find max introduction populations (R)
+
+
+%% Ploting to find max introduction populations (R)
 % 
 % vf_vec = 0.02:0.02:1;
 % r_vec = 1:1:50;

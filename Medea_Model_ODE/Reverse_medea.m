@@ -11,16 +11,17 @@ baseline_parameters;
 
 %For the reversal, I chose vf = 0.64, E2 = 24.9075, E3 = 42.7556 from the
 %bifrucation diagram in the MM, M+ equilibrium.
-
-R = 22; %The amount of wild-type released back into the population for reversal
+% For the reversal, R = 26 at vf = 0.64 caused a the populations to move
+% towards the MFE
+R = 26; %The amount of wild-type released back into the population for reversal
 
 E1 = 0;
 E2 = 23.1866;
 E3 = 51.6948;
-F1 = 0.5*R;
+F1 = 0;
 F2 = 0.5*P.psi/P.mu_f(2)*E2;
 F3 = 0.5*P.psi/P.mu_f(3)*E3;
-M1 = 0.5*R;
+M1 = 0;
 M2 = 0.5*P.psi/P.mu_m(2)*E2;
 M3 = 0.5*P.psi/P.mu_m(3)*E3;
 
@@ -113,7 +114,7 @@ hold off;
 
 figure_setups; 
 hold on
-% Plot E2, F2, M2 with different colors
+
 plot(t, E1, 'g-', 'LineWidth', 2, 'DisplayName', 'E0'); % Black for E2
 plot(t, E2, 'b-', 'LineWidth', 2, 'DisplayName', 'E1'); % Blue for F2
 plot(t, E3, 'r-', 'LineWidth', 2, 'DisplayName', 'E2'); % Red for M2
@@ -135,56 +136,101 @@ legend('$E0$', '$E1$', '$E2$','Interpreter', 'latex', 'Location','northwest');
 hold off;
 
 
-% Ploting to find min introduction populations (R)
+%% Plotting reversal
 
-vf_vec = 0.64;
-r_vec = 1:1:50;
-min_r = [];
+% Call Forward medea function and place initial conditions.
 
+wtfe = forward_medea_function(0, E2, E3, 0, F2, F3, 0, M2, M3, tfinal);
+pert_store = forward_medea_function(0,E2,E3,0.5*R,F2,F3,0.5*R,M2,M3,tfinal);
 
-for i = 1:length(vf_vec)
-    vf = vf_vec(i);
-    P.vf = [1,vf,vf^2]; %UPdate other v values and phis
-    P.vm = [1, vf, vf^2];
-    P.ve = [1, vf, vf^2];
+% Data for the wild-type free equilibrium
+time_sim = wtfe(:,1);
+E1_w = wtfe(:,2); 
+E2_w = wtfe(:,3); 
+E3_w = wtfe(:,4);
 
-    for i = 1:3
-        for j = 1:3
-            P.phi(i,j) = P.phi11 * P.vf(i) * P.vm(j);
-        end
-    end
-    disp(P.vf)
-    for j = 1:length(r_vec) 
+% Data from the perturbed wtfe simulation
+E1_p = pert_store(:,2); 
+E2_p = pert_store(:,3); 
+E3_p = pert_store(:,4);
 
-        r_temp = r_vec(j); %The amount of wild-type released back into the population for reversal
+% Cut up vectors
+E1_wnew = E1_w(1:50);
+E2_wnew = E2_w(1:50);
+E3_wnew = E3_w(1:50);
 
-        E1 = 0;
-        E2 = 24.9075;
-        E3 = 42.7556;
-        F1 = 0.5*r_temp;
-        F2 = 0.5*P.psi/P.mu_f(2)*E2;
-        F3 = 0.5*P.psi/P.mu_f(3)*E3;
-        M1 = 0.5*r_temp;
-        M2 = 0.5*P.psi/P.mu_m(2)*E2;
-        M3 = 0.5*P.psi/P.mu_m(3)*E3;
+E1_pnew = E1_p(51:200);
+E2_pnew = E2_p(51:200);
+E3_pnew = E3_p(51:200); 
 
+% Append cut up vectors into new vector 
+E1_last = [E1_wnew;E1_pnew];
+E2_last = [E2_wnew;E2_pnew];
+E3_last = [E3_wnew;E3_pnew];
 
-        X0 = [F1, F2, F3, M1, M2, M3, E1, E2, E3]; %inital conditions 
-        tfinal = 1000;
-        tspan = linspace(0,tfinal,1000); % output time points
+% Plot 
+figure_setups; 
+hold on
+% Plot E1_last, E2_last, E3_last 
+plot(time_sim, E1_last, 'g-', 'LineWidth', 2, 'DisplayName', 'E0'); % Black for E1_last
+plot(time_sim, E2_last, 'b-', 'LineWidth', 2, 'DisplayName', 'E1'); % Blue for F2_last
+plot(time_sim, E3_last, 'r-', 'LineWidth', 2, 'DisplayName', 'E2'); % Red for M2_last
 
-        [t, X] = ode45(@(t, X) ODE(t,X), tspan, X0);
-        disp(X)
+xlabel('$t$', 'Interpreter','latex')
+ylabel('Population Size', 'Interpreter', 'latex')
+legend('$E0$', '$E1$', '$E2$','Interpreter', 'latex', 'Location','northwest');
+hold off;
 
-        E1_temp = X(:,7);
-        E3_temp = X(:,9);
-        
-        
+%% Ploting to find min introduction populations (R)
 
-        if (E1_temp(1000) > 1) && (E3_temp(1000) < 1e-2)
-            min_r = [min_r, r_temp];
-            break;
-
-        end
-    end
-end
+% vf_vec = 0.64;
+% r_vec = 1:1:50;
+% min_r = [];
+% 
+% 
+% for i = 1:length(vf_vec)
+%     vf = vf_vec(i);
+%     P.vf = [1,vf,vf^2]; %UPdate other v values and phis
+%     P.vm = [1, vf, vf^2];
+%     P.ve = [1, vf, vf^2];
+% 
+%     for i = 1:3
+%         for j = 1:3
+%             P.phi(i,j) = P.phi11 * P.vf(i) * P.vm(j);
+%         end
+%     end
+%     disp(P.vf)
+%     for j = 1:length(r_vec) 
+% 
+%         r_temp = r_vec(j); %The amount of wild-type released back into the population for reversal
+% 
+%         E1 = 0;
+%         E2 = 24.9075;
+%         E3 = 42.7556;
+%         F1 = 0.5*r_temp;
+%         F2 = 0.5*P.psi/P.mu_f(2)*E2;
+%         F3 = 0.5*P.psi/P.mu_f(3)*E3;
+%         M1 = 0.5*r_temp;
+%         M2 = 0.5*P.psi/P.mu_m(2)*E2;
+%         M3 = 0.5*P.psi/P.mu_m(3)*E3;
+% 
+% 
+%         X0 = [F1, F2, F3, M1, M2, M3, E1, E2, E3]; %inital conditions 
+%         tfinal = 1000;
+%         tspan = linspace(0,tfinal,1000); % output time points
+% 
+%         [t, X] = ode45(@(t, X) ODE(t,X), tspan, X0);
+%         disp(X)
+% 
+%         E1_temp = X(:,7);
+%         E3_temp = X(:,9);
+% 
+% 
+% 
+%         if (E1_temp(1000) > 1) && (E3_temp(1000) < 1e-2)
+%             min_r = [min_r, r_temp];
+%             break;
+% 
+%         end
+%     end
+% end
