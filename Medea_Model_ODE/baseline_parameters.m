@@ -18,7 +18,7 @@ global P
 % end
 
 P.phi11 = 3.7;
-vf = 1;
+vf = 0.64;
 
 P.vf = [1, vf, vf^2];
 P.vm = [1, vf, vf^2];

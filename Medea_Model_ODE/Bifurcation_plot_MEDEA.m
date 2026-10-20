@@ -176,42 +176,46 @@ for i = 1:n
    
 end
 
-figure
-hold on
-grid on
-view(3)
+% figure
+% hold on
+% grid on
+% view(3)
+% 
+% for i = 1:n
+%     % Stable
+%     E2_stable = E2_plot(i,:);
+%     E3_stable = E3_plot(i,:);
+%     vf_stable = vf_vals;
+% 
+%     E2_stable(stab23(i,:) ~= 1) = NaN;
+%     E3_stable(stab23(i,:) ~= 1) = NaN;
+%     vf_stable(stab23(i,:) ~= 1) = NaN;
+% 
+%     plot3(vf_vals, E2_stable, E3_stable, 'b-', 'LineWidth', 2)
+% 
+% 
+%     % Unstable
+%     E2_unstable = E2_plot(i,:);
+%     E3_unstable = E3_plot(i,:);
+%     vf_unstable = vf_vals;
+% 
+%     E2_unstable(stab23(i,:) ~= 0) = NaN;
+%     E3_unstable(stab23(i,:) ~= 0) = NaN;
+%     vf_unstable(stab23(i,:) ~= 0) = NaN;
+% 
+%     plot3(vf_vals, E2_unstable, E3_unstable, 'r--', 'LineWidth', 2)
+% 
+% end
+% 
+% axis([0, 1, -1, 100, -1, 92])
+% xlabel('$v_f$','Interpreter','latex','FontSize',25)
+% ylabel('$E_1$','Interpreter','latex','FontSize',25)
+% zlabel('$E_2$','Interpreter','latex','FontSize',25)
+% title('$E_1$ vs $E_2$','Interpreter', 'latex', 'FontSize',30)
 
-for i = 1:n
-    % Stable
-    E2_stable = E2_plot(i,:);
-    E3_stable = E3_plot(i,:);
-    vf_stable = vf_vals;
-    
-    E2_stable(stab23(i,:) ~= 1) = NaN;
-    E3_stable(stab23(i,:) ~= 1) = NaN;
-    vf_stable(stab23(i,:) ~= 1) = NaN;
-
-    plot3(vf_vals, E2_stable, E3_stable, 'b-', 'LineWidth', 2)
 
 
-    % Unstable
-    E2_unstable = E2_plot(i,:);
-    E3_unstable = E3_plot(i,:);
-    vf_unstable = vf_vals;
 
-    E2_unstable(stab23(i,:) ~= 0) = NaN;
-    E3_unstable(stab23(i,:) ~= 0) = NaN;
-    vf_unstable(stab23(i,:) ~= 0) = NaN;
-
-    plot3(vf_vals, E2_unstable, E3_unstable, 'r--', 'LineWidth', 2)
-
-end
-
-axis([0, 1, -1, 100, -1, 92])
-xlabel('$v_f$','Interpreter','latex','FontSize',25)
-ylabel('$E_1$','Interpreter','latex','FontSize',25)
-zlabel('$E_2$','Interpreter','latex','FontSize',25)
-title('$E_1$ vs $E_2$','Interpreter', 'latex', 'FontSize',30)
 
 %% Plot for vf vs E_1 vs E_3
 
@@ -251,6 +255,58 @@ title('$E_1$ vs $E_2$','Interpreter', 'latex', 'FontSize',30)
 % ylabel('E_1','Interpreter','none')
 % zlabel('E_3','Interpreter','none')
 % title('Bifurcation Plot')
+
+%% vf vs E1 vs E2 using RGB colors 
+figure
+hold on
+grid on
+view(3)
+
+% Predefine 4 distinct RGB colors (one per steady-state line)
+colors = [
+    0.00, 0.10, 0.99;  % Medea Free color
+    0.00, 0.00, 0.00;  % Coexistence 
+    0.47, 0.67, 0.00;  % Medea complete 
+    0.99, 0.70, 0.99;  % Wild-type free 
+];
+% Alternatively: colors = lines(n);
+
+for i = 1:n
+    % Pick color for current steady state
+    currentColor = colors(i, :);
+    
+    % --- Stable (Solid Line) ---
+    E2_stable = E2_plot(i,:);
+    E3_stable = E3_plot(i,:);
+    vf_stable = vf_vals;
+    
+    mask_stable = (stab23(i,:) ~= 1);
+    E2_stable(mask_stable) = NaN;
+    E3_stable(mask_stable) = NaN;
+    vf_stable(mask_stable) = NaN;
+    
+    plot3(vf_stable, E2_stable, E3_stable, '-', ...
+          'Color', currentColor, 'LineWidth', 2);
+    
+    % --- Unstable (Dashed Line) ---
+    E2_unstable = E2_plot(i,:);
+    E3_unstable = E3_plot(i,:);
+    vf_unstable = vf_vals;
+    
+    mask_unstable = (stab23(i,:) ~= 0);
+    E2_unstable(mask_unstable) = NaN;
+    E3_unstable(mask_unstable) = NaN;
+    vf_unstable(mask_unstable) = NaN;
+    
+    plot3(vf_unstable, E2_unstable, E3_unstable, '--', ...
+          'Color', currentColor, 'LineWidth', 2);
+end
+
+axis([0, 1, -1, 100, -1, 92])
+xlabel('$v_f$', 'Interpreter', 'latex', 'FontSize', 25)
+ylabel('$E_1$', 'Interpreter', 'latex', 'FontSize', 25)
+zlabel('$E_2$', 'Interpreter', 'latex', 'FontSize', 25)
+title('$E_1$ vs $E_2$', 'Interpreter', 'latex', 'FontSize', 30)
 
 %% Plot vf vs E1 vs E2
 
