@@ -257,10 +257,6 @@ end
 % title('Bifurcation Plot')
 
 %% vf vs E1 vs E2 using RGB colors 
-figure
-hold on
-grid on
-view(3)
 
 % Predefine 4 distinct RGB colors (one per steady-state line)
 colors = [
@@ -269,11 +265,19 @@ colors = [
     0.47, 0.67, 0.00;  % Medea complete 
     0.99, 0.70, 0.99;  % Wild-type free 
 ];
-% Alternatively: colors = lines(n);
+
+
+figure
+hold on
+grid on
+view(3)
+
 
 for i = 1:n
     % Pick color for current steady state
-    currentColor = colors(i, :);
+    if i < 5
+        currentColor = colors(i, :);
+    end
     
     % --- Stable (Solid Line) ---
     E2_stable = E2_plot(i,:);
@@ -308,7 +312,8 @@ ylabel('$E_1$', 'Interpreter', 'latex', 'FontSize', 25)
 zlabel('$E_2$', 'Interpreter', 'latex', 'FontSize', 25)
 title('$E_1$ vs $E_2$', 'Interpreter', 'latex', 'FontSize', 30)
 
-%% Plot vf vs E1 vs E2
+
+%% Plot vf vs E0 vs E1
 
 figure
 hold on
