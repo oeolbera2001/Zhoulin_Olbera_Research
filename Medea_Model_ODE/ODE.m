@@ -2,7 +2,7 @@
 %model 
 
 function dXdt = ODE(t,X)
-global P
+global P 
 
 F1 = X(1);
 F2 = X(2);

@@ -271,7 +271,6 @@ for i = 1:n
 
     plot3(vf_vals, E1_stable, E2_stable, 'b-', 'LineWidth', 2)
 
-
     % Unstable
     E1_unstable = E1_plot(i,:);
     E2_unstable = E2_plot(i,:);

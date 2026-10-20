@@ -16,8 +16,8 @@ baseline_parameters;
 R = 26; %The amount of wild-type released back into the population for reversal
 
 E1 = 0;
-E2 = 23.1866;
-E3 = 51.6948;
+E2 = 24.9075;
+E3 = 42.7556;
 F1 = 0;
 F2 = 0.5*P.psi/P.mu_f(2)*E2;
 F3 = 0.5*P.psi/P.mu_f(3)*E3;
@@ -140,30 +140,43 @@ hold off;
 
 % Call Forward medea function and place initial conditions.
 
-wtfe = forward_medea_function(0, E2, E3, 0, F2, F3, 0, M2, M3, tfinal);
-pert_store = forward_medea_function(0,E2,E3,0.5*R,F2,F3,0.5*R,M2,M3,tfinal);
+wtfe = forward_medea_function(0, E2, E3, 0, F2, F3, 0, M2, M3, tfinal, 0.64);
 
 % Data for the wild-type free equilibrium
-time_sim = wtfe(:,1);
+time_sim_w = wtfe(:,1);
 E1_w = wtfe(:,2); 
 E2_w = wtfe(:,3); 
 E3_w = wtfe(:,4);
+F1_w = wtfe(:,5);
+F2_w = wtfe(:,6);
+F3_w = wtfe(:,7);
+M1_w = wtfe(:,8);
+M2_w = wtfe(:,9);
+M3_w = wtfe(:,10);
+
+
+pert_store = forward_medea_function(E1_w(end),E2_w(end),E3_w(end),0.5*R+F1_w(end),F2_w(end),F3_w(end),0.5*R+M1_w(end),M2_w(end),M3_w(end),tfinal,0.64);
+
 
 % Data from the perturbed wtfe simulation
+time_sim_p = pert_store(:,1);
 E1_p = pert_store(:,2); 
 E2_p = pert_store(:,3); 
 E3_p = pert_store(:,4);
 
 % Cut up vectors
-E1_wnew = E1_w(1:50);
-E2_wnew = E2_w(1:50);
-E3_wnew = E3_w(1:50);
+time_sim_wnew = time_sim_w(1:end);
+E1_wnew = E1_w(1:end);
+E2_wnew = E2_w(1:end);
+E3_wnew = E3_w(1:end);
 
-E1_pnew = E1_p(51:200);
-E2_pnew = E2_p(51:200);
-E3_pnew = E3_p(51:200); 
+time_sim_pnew = time_sim_p(1:end);
+E1_pnew = E1_p(1:end);
+E2_pnew = E2_p(1:end);
+E3_pnew = E3_p(1:end);
 
 % Append cut up vectors into new vector 
+time_sim = [time_sim_wnew; time_sim_wnew(end) + time_sim_pnew];
 E1_last = [E1_wnew;E1_pnew];
 E2_last = [E2_wnew;E2_pnew];
 E3_last = [E3_wnew;E3_pnew];
@@ -172,9 +185,9 @@ E3_last = [E3_wnew;E3_pnew];
 figure_setups; 
 hold on
 % Plot E1_last, E2_last, E3_last 
-plot(time_sim, E1_last, 'g-', 'LineWidth', 2, 'DisplayName', 'E0'); % Black for E1_last
-plot(time_sim, E2_last, 'b-', 'LineWidth', 2, 'DisplayName', 'E1'); % Blue for F2_last
-plot(time_sim, E3_last, 'r-', 'LineWidth', 2, 'DisplayName', 'E2'); % Red for M2_last
+plot(time_sim, E1_last, 'g-', 'LineWidth', 2, 'DisplayName', 'E0'); % Green for E0_last
+plot(time_sim, E2_last, 'b-', 'LineWidth', 2, 'DisplayName', 'E1'); % Blue for E1_last
+plot(time_sim, E3_last, 'r-', 'LineWidth', 2, 'DisplayName', 'E2'); % Red for E2_last
 
 xlabel('$t$', 'Interpreter','latex')
 ylabel('Population Size', 'Interpreter', 'latex')
