@@ -140,7 +140,7 @@ hold off;
 
 % Call Forward medea function and place initial conditions.
 
-wtfe = forward_medea_function(0, E2, E3, 0, F2, F3, 0, M2, M3, tfinal, 0.64);
+wtfe = forward_medea_function(0, E2, E3, 0, F2, F3, 0, M2, M3, tfinal, 0.9);
 
 % Data for the wild-type free equilibrium
 time_sim_w = wtfe(:,1);
