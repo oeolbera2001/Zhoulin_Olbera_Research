@@ -66,7 +66,7 @@ end
 
 % Between tfinal = 4000 and tfinal = 5000, our system stabalizes at the MFE
 
-MFE_perturbed = medea_function(E1_MFE, E2_MFE, E3_MFE, F1_MFE, F2_MFE + 0.5*20, F3_MFE, M1_MFE, M2_MFE + 0.5*20, M3_MFE, 4000, 0.95);
+MFE_perturbed = medea_function(E1_MFE, E2_MFE, E3_MFE, F1_MFE, F2_MFE + 0.5*7151, F3_MFE, M1_MFE, M2_MFE + 0.5*7151, M3_MFE, 4000, 0.55);
 MFE_perturbed(end,:)
 
 %% Saving what I got from the loop above: 
