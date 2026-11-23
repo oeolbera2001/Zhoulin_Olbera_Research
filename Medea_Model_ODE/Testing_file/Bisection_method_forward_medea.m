@@ -87,6 +87,8 @@ end
 
 plot(vf_vec_forward, min_r_forward); 
 
+result_forward_heterozygous = [7153, 2432, 1124, 587, 326, 183, 102, 52, 21, 2];
+
 
 
 
