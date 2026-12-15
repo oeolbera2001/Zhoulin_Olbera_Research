@@ -1,6 +1,6 @@
 % This file was created in order to reduce computation time for finding
 % population thresholds in the forward and reverse cases of the Medea
-% system
+% system for the forward MEDEA case. 
 
 % left_int and right_int are the left and right interval that you choose to
 % find the threshold in.

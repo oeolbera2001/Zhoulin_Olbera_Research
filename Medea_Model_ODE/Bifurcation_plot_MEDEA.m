@@ -489,46 +489,9 @@ title('$E_0$ vs $E_1$','Interpreter','latex','FontSize', 30)
 % title('Bifurcation Plot')
 % legend('Stable','Unstable')
 
+%% Storing values for Medea reversal
 
-
-
-%% Eigenvalues and stability
-
-% Xeq = [out.E1;out.E2;out.E3];
-% eig_val = sym(zeros(3,4));
-% 
-% for i = 1:4
-% 
-%     temp_Xeq = [Xeq(i), Xeq(i+4), Xeq(i+8)];
-%     J_eq2 = simplify(subs(J,X,temp_Xeq));
-%     eig_temp = eig(J_eq2);
-%     eig_val(:,i) = eig_temp;
-% 
-% end
-
-
-%% This has not been verified
-% tol = 1e-6;
-
-% for a = 1:4
-%     for b = a+1:4
-% 
-%         dist = sqrt((E2_plot(a,:) - E2_plot(b,:)).^2 + ...
-%                     (E3_plot(a,:) - E3_plot(b,:)).^2);
-% 
-%         idx = find(dist < tol);
-% 
-%         if ~isempty(idx)
-%             fprintf('Branches %d and %d meet near:\n', a, b)
-% 
-%             for j = idx
-%                 fprintf('vf = %.6f, E2 = %.6f, E3 = %.6f\n', ...
-%                         vf_vals(j), E2_plot(a,j), E3_plot(a,j));
-%             end
-%         end
-%     end
-% end
-
-
+storeE2 = E2_plot(4,:);
+storeE3 = E3_plot(4,:);
 
 

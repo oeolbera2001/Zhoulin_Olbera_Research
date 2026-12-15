@@ -154,9 +154,7 @@ M1_w = wtfe(:,8);
 M2_w = wtfe(:,9);
 M3_w = wtfe(:,10);
 
-
 pert_store = forward_medea_function(E1_w(end),E2_w(end),E3_w(end),0.5*R+F1_w(end),F2_w(end),F3_w(end),0.5*R+M1_w(end),M2_w(end),M3_w(end),tfinal,0.64);
-
 
 % Data from the perturbed wtfe simulation
 time_sim_p = pert_store(:,1);
@@ -193,57 +191,3 @@ xlabel('$t$', 'Interpreter','latex')
 ylabel('Population Size', 'Interpreter', 'latex')
 legend('$E0$', '$E1$', '$E2$','Interpreter', 'latex', 'Location','northwest');
 hold off;
-
-%% Ploting to find min introduction populations (R)
-
-% vf_vec = 0.64;
-% r_vec = 1:1:50;
-% min_r = [];
-% 
-% 
-% for i = 1:length(vf_vec)
-%     vf = vf_vec(i);
-%     P.vf = [1,vf,vf^2]; %UPdate other v values and phis
-%     P.vm = [1, vf, vf^2];
-%     P.ve = [1, vf, vf^2];
-% 
-%     for i = 1:3
-%         for j = 1:3
-%             P.phi(i,j) = P.phi11 * P.vf(i) * P.vm(j);
-%         end
-%     end
-%     disp(P.vf)
-%     for j = 1:length(r_vec) 
-% 
-%         r_temp = r_vec(j); %The amount of wild-type released back into the population for reversal
-% 
-%         E1 = 0;
-%         E2 = 24.9075;
-%         E3 = 42.7556;
-%         F1 = 0.5*r_temp;
-%         F2 = 0.5*P.psi/P.mu_f(2)*E2;
-%         F3 = 0.5*P.psi/P.mu_f(3)*E3;
-%         M1 = 0.5*r_temp;
-%         M2 = 0.5*P.psi/P.mu_m(2)*E2;
-%         M3 = 0.5*P.psi/P.mu_m(3)*E3;
-% 
-% 
-%         X0 = [F1, F2, F3, M1, M2, M3, E1, E2, E3]; %inital conditions 
-%         tfinal = 1000;
-%         tspan = linspace(0,tfinal,1000); % output time points
-% 
-%         [t, X] = ode45(@(t, X) ODE(t,X), tspan, X0);
-%         disp(X)
-% 
-%         E1_temp = X(:,7);
-%         E3_temp = X(:,9);
-% 
-% 
-% 
-%         if (E1_temp(1000) > 1) && (E3_temp(1000) < 1e-2)
-%             min_r = [min_r, r_temp];
-%             break;
-% 
-%         end
-%     end
-% end
