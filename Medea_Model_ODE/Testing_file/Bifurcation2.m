@@ -1,6 +1,6 @@
 %% Variables
-clear;clc
-close all
+% clear;clc
+% close all
 syms E1 E2 E3 F1 F2 F3 M1 M2 M3 NM NE 
 
 % Parameters

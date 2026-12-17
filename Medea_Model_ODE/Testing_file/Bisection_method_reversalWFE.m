@@ -1,4 +1,6 @@
 %% Bisection method reversal 
+clear;
+clc;
 
 % Calling Parameter function and naming it Pr for reversal 
 Pr = baseline_parameters2;
@@ -35,7 +37,7 @@ for i = 1:length(vf_vec_reverseWFE)
     disp(vf_vec_reverseWFE(i))
     % Choose an interval [a,b] to look for a threshold.
     a = 1;
-    b = 200000;
+    b = 3000000000;
     iter = 0; % Keeps track of iterations in the while loop
 
     % Initial conditions that change as vf changes
@@ -46,8 +48,8 @@ for i = 1:length(vf_vec_reverseWFE)
 
     % Reversal simulations using a and b as introduction values for Medea
     % mosquitoes.
-    a_int = medea_function(E1_WFE,E2_cut(i),E3_cut(i),F1_WFE + 0.5*a, F2_WFE, F3_WFE, M1_WFE + 0.5*a, M2_WFE, M3_WFE, tfinal, vf_vec_reverseWFE(i));
-    b_int = medea_function(E1_WFE,E2_cut(i),E3_cut(i),F1_WFE + 0.5*b,F2_WFE,F3_WFE,M1_WFE + 0.5*b,M2_WFE,M3_WFE,tfinal,vf_vec_reverseWFE(i));
+    a_int = medea_function(E1_WFE,E2_cut(i),E3_cut(i),F1_WFE, F2_WFE, F3_WFE, M1_WFE + a, M2_WFE, M3_WFE, tfinal, vf_vec_reverseWFE(i));
+    b_int = medea_function(E1_WFE,E2_cut(i),E3_cut(i),F1_WFE,F2_WFE,F3_WFE,M1_WFE + b,M2_WFE,M3_WFE,tfinal,vf_vec_reverseWFE(i));
     E2_a = a_int(:,9);
     E2_b = b_int(:,9);
     E3_a = a_int(:,10); 
@@ -68,7 +70,7 @@ for i = 1:length(vf_vec_reverseWFE)
 
     while (b-a) > tol && iter < max_iteration
         mid = (a + b) / 2;
-        mid_int = medea_function(E1_WFE,E2_cut(i),E3_cut(i),F1_WFE + 0.5*mid,F2_WFE,F3_WFE,M1_WFE + 0.5*mid,M2_WFE,M3_WFE,tfinal,vf_vec_reverseWFE(i));
+        mid_int = medea_function(E1_WFE,E2_cut(i),E3_cut(i),F1_WFE,F2_WFE,F3_WFE,M1_WFE + mid,M2_WFE,M3_WFE,tfinal,vf_vec_reverseWFE(i));
         E2_mid = mid_int(:,9);
         E3_mid = mid_int(:,10); 
 
@@ -88,16 +90,19 @@ for i = 1:length(vf_vec_reverseWFE)
 end
 
 %% Plot for Medea reversal from the WFE
-
+hold on;
 plot(vf_vec_reverseWFE, min_r_reverseWFE);
 
-%% Testing
-F2_WFE = 0.5*Pr.psi/Pr.mu_f(2)*E2_cut(11);
-F3_WFE = 0.5*Pr.psi/Pr.mu_f(3)*E3_cut(11);
-M2_WFE = 0.5*Pr.psi/Pr.mu_m(2)*E2_cut(11);
-M3_WFE = 0.5*Pr.psi/Pr.mu_m(3)*E3_cut(11);
+figure
+plot(b_int(1:100,1), b_int(1:100,5))
 
-a_int = medea_function(E1_WFE,E2_cut(10),E3_cut(10),F1_WFE + 0.5*25, F2_WFE, F3_WFE, M1_WFE + 0.5*25, M2_WFE, M3_WFE, tfinal, 0.64);
-b_int = medea_function(E1_WFE,E2_cut(11),E3_cut(11),F1_WFE + 0.5*28, F2_WFE, F3_WFE, M1_WFE + 0.5*28, M2_WFE, M3_WFE, tfinal, 0.65);
-disp(a_int(end,:))
-disp(b_int(end,:))
+%% Testing
+% F2_WFE = 0.5*Pr.psi/Pr.mu_f(2)*E2_cut(11);
+% F3_WFE = 0.5*Pr.psi/Pr.mu_f(3)*E3_cut(11);
+% M2_WFE = 0.5*Pr.psi/Pr.mu_m(2)*E2_cut(11);
+% M3_WFE = 0.5*Pr.psi/Pr.mu_m(3)*E3_cut(11);
+% 
+% a_int = medea_function(E1_WFE,E2_cut(10),E3_cut(10),F1_WFE + 0.5*25, F2_WFE, F3_WFE, M1_WFE + 0.5*25, M2_WFE, M3_WFE, tfinal, 0.64);
+% b_int = medea_function(E1_WFE,E2_cut(11),E3_cut(11),F1_WFE + 0.5*28, F2_WFE, F3_WFE, M1_WFE + 0.5*28, M2_WFE, M3_WFE, tfinal, 0.65);
+% disp(a_int(end,:))
+% disp(b_int(end,:))

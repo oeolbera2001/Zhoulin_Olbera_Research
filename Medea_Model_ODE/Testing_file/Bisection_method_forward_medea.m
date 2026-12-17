@@ -1,7 +1,7 @@
 % Bisection Method Implementation for finding Min_pop
 
-clear;
-clc;
+% clear;
+% clc;
 
 Pf = baseline_parameters2;
 
@@ -84,6 +84,7 @@ for i = 1:length(vf_vec_forward)
 end
 
 %% Plot for Forward Medea 
+
 
 plot(vf_vec_forward, min_r_forward); 
 

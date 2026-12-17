@@ -40,7 +40,7 @@ for i = 1:length(vf_vec)
 
     while last_week(2) > 1 && last_week(5) > 1
 
-        new_week = medea_function(last_week(8), last_week(9), last_week(10), last_week(2), last_week(3) + M, last_week(4), last_week(5), last_week(6) + M, last_week(7), tfinal, vf_vec(i));
+        new_week = medea_function(last_week(8), last_week(9), last_week(10), last_week(2), last_week(3) + 0.5*M, last_week(4), last_week(5), last_week(6) + 0.5*M, last_week(7), tfinal, vf_vec(i));
         last_week = new_week(end,:);
         counter = counter + M;
         disp(last_week(2));
