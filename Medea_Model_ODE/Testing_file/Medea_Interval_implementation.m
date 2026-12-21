@@ -29,7 +29,7 @@ tfinal = 7;
 
 %% 
 
-vf_vec = 0.55:0.05:1; 
+vf_vec = 0.55:0.01:1; 
 min_r = NaN(size(vf_vec)); 
 
 for i = 1:length(vf_vec)
@@ -55,13 +55,13 @@ end
 
 %% Code testing for the loop above
 
-MFE_pert = medea_function(E1_MFE, E2_MFE, E3_MFE, F1_MFE, F2_MFE + 20, F3_MFE, M1_MFE, M2_MFE+20, M3_MFE, tfinal, 0.7);
-last_week = MFE_pert(end,:);
-
-MFE_pert2 = medea_function(last_week(8), last_week(9), last_week(10), last_week(2), last_week(3) + 20, last_week(4), last_week(5), last_week(6)+20, last_week(7), tfinal, 0.7);
-new_week = MFE_pert2(end,:);
-
-last_week = new_week
+% MFE_pert = medea_function(E1_MFE, E2_MFE, E3_MFE, F1_MFE, F2_MFE + 20, F3_MFE, M1_MFE, M2_MFE+20, M3_MFE, tfinal, 0.7);
+% last_week = MFE_pert(end,:);
+% 
+% MFE_pert2 = medea_function(last_week(8), last_week(9), last_week(10), last_week(2), last_week(3) + 20, last_week(4), last_week(5), last_week(6)+20, last_week(7), tfinal, 0.7);
+% new_week = MFE_pert2(end,:);
+% 
+% last_week = new_week;
 
 
 

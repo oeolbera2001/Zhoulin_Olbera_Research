@@ -31,7 +31,7 @@ function P = baseline_parameters2()
     %P.mu_f = [1/14, 1/14, 1/14]; %G33 about 1 
     %P.mu_e = [1/10, 1/10, 1/5]; %G33 about 1
     
-    P.mu_0 = 0.1; %all non Medea offspring of Medea Het Mothers that live
+    P.mu_0 = 0; %all non Medea offspring of Medea Het Mothers that live
     P.mu_1 = 1; %all Het Medea offspring of Medea Homo Mothers that live
 
 P.K = 100;

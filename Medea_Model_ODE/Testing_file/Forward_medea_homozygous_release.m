@@ -29,8 +29,8 @@ a = 1;
 b = 10000;
 
 % Creating the fitness vector and threshold value vector at each fitness.
-vf_vec_forward = 0.55:0.05:1;
-min_r_forward = NaN(size(vf_vec_forward));
+vf_vec_forward = 0.55:0.01:0.9;
+min_r_forwardh = NaN(size(vf_vec_forward));
 
 % tolerance and max iterations.
 tol = 1; 
@@ -56,7 +56,7 @@ for i = 1:length(vf_vec_forward)
     % the wild-type eggs. If they disapperar, population replacement is
     % successful.
     if E1_a(end) < 1
-        min_r_forward(i) = a;
+        min_r_forwardh(i) = a;
         continue
     elseif E1_b(end) >= 1
         disp("There is no minimum population found in your interval [a,b]")
@@ -78,13 +78,14 @@ for i = 1:length(vf_vec_forward)
         
     end
 
-    min_r_forward(i) = ceil(b); % Choose ceiling of b at the end of while loop
-    disp(min_r_forward(i));
+    min_r_forwardh(i) = ceil(b); % Choose ceiling of b at the end of while loop
+    disp(min_r_forwardh(i));
 
 end
 
 %% Plot for Forward Medea 
 
-plot(vf_vec_forward, min_r_forward); 
+hold on;
+plot(vf_vec_forward, min_r_forwardh); 
 
 result_forward_homozygous = [3169, 1338, 665, 355, 195, 108, 58, 29, 11, 1];

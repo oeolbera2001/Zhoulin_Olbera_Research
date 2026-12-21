@@ -26,10 +26,10 @@ tfinal = 5000;
 
 %Choose an interval [a,b] to look for a threshold.
 a = 1;
-b = 10000;
+b = 100000000;
 
 % Creating the fitness vector and threshold value vector at each fitness.
-vf_vec_forward = 0.55:0.05:1;
+vf_vec_forward = 0.55:0.01:0.9;
 min_r_forward = NaN(size(vf_vec_forward));
 
 % tolerance and max iterations.
@@ -84,16 +84,16 @@ for i = 1:length(vf_vec_forward)
 end
 
 %% Plot for Forward Medea 
-
-
+figure_setups2;
+hold on;
 plot(vf_vec_forward, min_r_forward); 
 
 result_forward_heterozygous = [7153, 2432, 1124, 587, 326, 183, 102, 52, 21, 2];
 
 %% Bisection method function test 
 
-forward_threshold_MFE = bisection_method(a, b, vf_vec_forward, min_r_forward, E1_MFE, E2_MFE, E3_MFE, F1_MFE, F2_MFE, F3_MFE, M1_MFE, M2_MFE, M3_MFE,tfinal);
-plot(forward_threshold_MFE(1,:), forward_threshold_MFE(2,:));
+% forward_threshold_MFE = bisection_method(a, b, vf_vec_forward, min_r_forward, E1_MFE, E2_MFE, E3_MFE, F1_MFE, F2_MFE, F3_MFE, M1_MFE, M2_MFE, M3_MFE,tfinal);
+% plot(forward_threshold_MFE(1,:), forward_threshold_MFE(2,:));
 
 
  
