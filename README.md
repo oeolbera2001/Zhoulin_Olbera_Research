@@ -10,7 +10,7 @@ To create the bifurcation diagram, use Bifurcation_plot_MEDEA.m. You can use the
 
 To verify the numerical stability, use MFE_numerical_stability.m.
 
-For the stability analysis of the MFE and MCE, go to Zhuolin_Olbera_Research/Research_Timeline_Stuff/MCE_Stability_analysis.nb and Zhuolin_Olbera_Research/Research_Timeline_Stuff/Stability_calculation_MFE.nb
+For the stability analysis of the MEDEA free equilibrium and MEDEA complete equilibrium, go to Zhuolin_Olbera_Research/Model_Analysis/MCE_Stability_analysis.nb and Zhuolin_Olbera_Research/Model_Analysis/Stability_calculation_MFE.nb
 
 ## Ongoing work
 
